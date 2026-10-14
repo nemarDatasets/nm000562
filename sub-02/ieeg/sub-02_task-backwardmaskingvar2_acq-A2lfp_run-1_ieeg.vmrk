@@ -6,4 +6,6 @@ DataFile=sub-02_task-backwardmaskingvar2_acq-A2lfp_run-1_ieeg.eeg
 
 [Marker Infos]
 Mk1=New Segment,,1,1,0
-Mk2=Comment,NSx data packet 1: timestamp 0 (0.000000 s since the NSx time origin)\1 2574439 samples (length inferred from file size),1,1,0
+Mk2=Comment,NSx data packet 1: timestamp 0 (0.000000 s since the NSx time origin)\1 2573190 samples,1,1,0
+Mk3=New Segment,,2573191,1,0
+Mk4=Comment,NSx data packet 2: timestamp 0 (0.000000 s since the NSx time origin)\1 1249 samples,2573191,1,0

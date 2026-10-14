@@ -6,4 +6,6 @@ DataFile=sub-03_task-binocularrivalry_acq-A3lfp_ieeg.eeg
 
 [Marker Infos]
 Mk1=New Segment,,1,1,0
-Mk2=Comment,NSx data packet 1: timestamp 0 (0.000000 s since the NSx time origin)\1 1210341 samples (length inferred from file size),1,1,0
+Mk2=Comment,NSx data packet 1: timestamp 0 (0.000000 s since the NSx time origin)\1 1207710 samples,1,1,0
+Mk3=New Segment,,1207711,1,0
+Mk4=Comment,NSx data packet 2: timestamp 0 (0.000000 s since the NSx time origin)\1 2631 samples,1207711,1,0

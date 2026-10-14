@@ -88,7 +88,10 @@ authors' trial segmentation).
 Converted by the ieeg-nemar-20261005 campaign (conversion wave cv1014) with `code/cv1014s1_convert.py`; every BIDS
 `.eeg` equals the NSx data payload byte for byte (sha256) and an MNE read-back matches count x resolution.
 
-### Renamed source files
-Three release files have a double dot in their names (`A1_CATEGORY..nev`, `A5_RIVALRY..m`, `A5_RIVALRY..nex5`); NEMAR does not accept
-such paths, so they are stored here with a single dot (`A1_CATEGORY.nev`, `A5_RIVALRY.m`, `A5_RIVALRY.nex5`), content unchanged.
-The original release paths are listed in `sourcedata/figshare-28319411/RENAMED_FILES.tsv`.
+## Correction (re-conversion of 23 LFP recordings)
+The first release of this dataset read 23 of the `.ns2` files 9 bytes off: those files (re-written by the authors) start
+each data segment with an empty NSx data packet, which the original reader took as "length unknown, read to the end of
+the file". The affected recordings were re-converted with `code/nsx_fix.py` (empty packets skipped); their samples are
+again the original A/D counts, verified per file (payload sha256, MNE read-back, and a signal sanity check: per-channel
+std, lag-1 autocorrelation, neighbour correlation, sample count vs RecordingDuration). Their durations are shorter than
+in the first release (the misread included packet headers and the second segment's header bytes).

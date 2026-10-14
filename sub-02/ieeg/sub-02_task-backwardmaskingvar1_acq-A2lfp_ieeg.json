@@ -5,7 +5,7 @@
   "SoftwareFilters": "n/a",
   "iEEGReference": "Subdural reference wire; ground wires placed epidurally (paper methods)",
   "RecordingDuration": 3534.008,
-  "RecordingType": "continuous",
+  "RecordingType": "discontinuous",
   "Manufacturer": "Blackrock Neurotech",
   "ECOGChannelCount": 0,
   "SEEGChannelCount": 96,

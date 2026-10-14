@@ -8,4 +8,6 @@ DataFile=sub-04_task-backwardmasking_acq-A5lfp_run-1_ieeg.eeg
 Mk1=New Segment,,1,1,0
 Mk2=Comment,NSx data packet 1: timestamp 0 (0.000000 s since the NSx time origin)\1 970670 samples,1,1,0
 Mk3=New Segment,,970671,1,0
-Mk4=Comment,NSx data packet 2: timestamp 0 (0.000000 s since the NSx time origin)\1 24481 samples (length inferred from file size),970671,1,0
+Mk4=Comment,NSx data packet 2: timestamp 0 (0.000000 s since the NSx time origin)\1 22016 samples,970671,1,0
+Mk5=New Segment,,992687,1,0
+Mk6=Comment,NSx data packet 3: timestamp 674943 (22.498100 s since the NSx time origin)\1 2465 samples,992687,1,0

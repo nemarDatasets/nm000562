@@ -6,4 +6,6 @@ DataFile=sub-03_task-flashsuppression_acq-A3lfp_ieeg.eeg
 
 [Marker Infos]
 Mk1=New Segment,,1,1,0
-Mk2=Comment,NSx data packet 1: timestamp 0 (0.000000 s since the NSx time origin)\1 810332 samples (length inferred from file size),1,1,0
+Mk2=Comment,NSx data packet 1: timestamp 0 (0.000000 s since the NSx time origin)\1 809343 samples,1,1,0
+Mk3=New Segment,,809344,1,0
+Mk4=Comment,NSx data packet 2: timestamp 0 (0.000000 s since the NSx time origin)\1 989 samples,809344,1,0
