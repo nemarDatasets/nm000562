@@ -1,0 +1,44 @@
+{
+  "Name": "Vanhoyland-LOC-perception: Utah-array recordings in human lateral occipital complex during five visual perception paradigms",
+  "BIDSVersion": "1.10.0",
+  "DatasetType": "raw",
+  "License": "CC-BY-4.0",
+  "Authors": [
+    "Michael Vanhoyland",
+    "Peter Janssen",
+    "Tom Theys"
+  ],
+  "HowToAcknowledge": "Cite the figshare dataset doi:10.6084/m9.figshare.28319411.v1 (Michael Vanhoyland, Peter Janssen, Tom Theys) and Vanhoyland et al., 'Single-neuron correlates of visual consciousness in human lateral occipital complex', Nature Communications (doi:10.1038/s41467-025-67077-w).",
+  "ReferencesAndLinks": [
+    "https://doi.org/10.6084/m9.figshare.28319411.v1",
+    "https://doi.org/10.1038/s41467-025-67077-w"
+  ],
+  "EthicsApprovals": [
+    "Ethische Commissie Onderzoek UZ/KU Leuven, study number s53126 (paper methods)"
+  ],
+  "SourceDatasets": [
+    {
+      "DOI": "doi:10.6084/m9.figshare.28319411.v1",
+      "URL": "https://figshare.com/articles/dataset/28319411",
+      "Version": "figshare version 1 (2025-12-16T08:02:36Z)"
+    }
+  ],
+  "GeneratedBy": [
+    {
+      "Name": "cv1014s1_convert.py",
+      "Description": "Lossless repackaging of the Blackrock NSx files into BrainVision INT_16 (count x NSx resolution); NEV/log/m/mat/nex5 originals in sourcedata/ with recording dates reduced to the year. Code in code/."
+    }
+  ],
+  "Keywords": [
+    "lateral occipital complex",
+    "Utah array",
+    "intracortical",
+    "multi-unit activity",
+    "local field potential",
+    "visual consciousness",
+    "backward masking",
+    "binocular rivalry",
+    "flash suppression",
+    "category selectivity"
+  ]
+}

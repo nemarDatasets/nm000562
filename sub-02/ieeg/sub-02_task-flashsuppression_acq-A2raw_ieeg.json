@@ -1,0 +1,40 @@
+{
+  "TaskName": "flashsuppression",
+  "SamplingFrequency": 30000.0,
+  "PowerLineFrequency": 50,
+  "SoftwareFilters": "n/a",
+  "iEEGReference": "Subdural reference wire; ground wires placed epidurally (paper methods)",
+  "RecordingDuration": 988.234033,
+  "RecordingType": "continuous",
+  "Manufacturer": "Blackrock Neurotech",
+  "ECOGChannelCount": 0,
+  "SEEGChannelCount": 96,
+  "DBSChannelCount": 0,
+  "EEGChannelCount": 0,
+  "EOGChannelCount": 0,
+  "ECGChannelCount": 0,
+  "EMGChannelCount": 0,
+  "MiscChannelCount": 0,
+  "TriggerChannelCount": 0,
+  "ManufacturersModelName": "NeuroPort NSP with Cereplex M head stage (paper); NSx file label 'raw'",
+  "TaskDescription": "Flash suppression: 1400 ms trials; face or place for 1000 ms, then the image continues or perception changes through real alternation or flash suppression, 6 conditions (release description)",
+  "InstitutionName": "University Hospitals Leuven (UZ Leuven)",
+  "ElectrodeManufacturer": "Blackrock Neurotech",
+  "ElectrodeManufacturersModelName": "Utah Array, 96 channels (paper)",
+  "HardwareFilters": {
+    "NSx extended header": {
+      "highpass_Hz": [
+        0.0,
+        0.3
+      ],
+      "lowpass_Hz": [
+        0.0,
+        7500.0
+      ]
+    }
+  },
+  "ElectricalStimulation": false,
+  "iEEGPlacementScheme": "Utah array A2 in lateral occipital cortex (release title; paper)",
+  "iEEGGround": "epidural ground wires (paper)",
+  "NSxFileComment": "aip3 Right = face\r\naip4 Others = place"
+}

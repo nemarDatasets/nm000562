@@ -1,0 +1,19 @@
+{
+  "age": {
+    "Description": "age in years at implantation, from the paper's clinical information (doi:10.1038/s41467-025-67077-w)",
+    "Units": "year"
+  },
+  "sex": {
+    "Description": "sex from the paper's clinical information",
+    "Levels": {
+      "M": "male",
+      "F": "female"
+    }
+  },
+  "arrays": {
+    "Description": "Utah array label(s) of the release folders (ARRAY1..ARRAY5) recorded in this participant"
+  },
+  "paper_patient": {
+    "Description": "patient number in the paper. Array-to-patient assignment: patient 3 is the only patient with two arrays (paper); A3 and A4 recordings start within seconds of each other with equal durations (NSx time origins), and the array hemispheres from the paper's MNI coordinates match the clinical descriptions (A2 left with patient 2's left lesion, A5 right with patient 4's right resection). A1/A2/A5 -> patients 1/2/4 follows the chronological order of the NSx time origins."
+  }
+}

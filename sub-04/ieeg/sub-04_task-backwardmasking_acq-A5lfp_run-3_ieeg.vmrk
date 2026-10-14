@@ -1,0 +1,11 @@
+Brain Vision Data Exchange Marker File, Version 1.0
+
+[Common Infos]
+Codepage=UTF-8
+DataFile=sub-04_task-backwardmasking_acq-A5lfp_run-3_ieeg.eeg
+
+[Marker Infos]
+Mk1=New Segment,,1,1,0
+Mk2=Comment,NSx data packet 1: timestamp 0 (0.000000 s since the NSx time origin)\1 658014 samples,1,1,0
+Mk3=New Segment,,658015,1,0
+Mk4=Comment,NSx data packet 2: timestamp 0 (0.000000 s since the NSx time origin)\1 1632 samples (length inferred from file size),658015,1,0

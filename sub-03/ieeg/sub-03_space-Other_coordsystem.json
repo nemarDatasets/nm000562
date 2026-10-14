@@ -1,0 +1,5 @@
+{
+  "iEEGCoordinateSystem": "Other",
+  "iEEGCoordinateUnits": "n/a",
+  "iEEGCoordinateSystemDescription": "No per-electrode coordinates are released; x, y, z = n/a. group = Utah array label from the release folder names. The paper (Fig. 1A) gives the MNI coordinates of the array centres: A3 (-41, -83, 9); A4 (-38, -84, -5)."
+}
