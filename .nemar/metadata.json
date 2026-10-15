@@ -1,0 +1,90 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Michael Vanhoyland": {},
+    "Peter Janssen": {
+      "orcid": "0000-0002-8463-5577"
+    },
+    "Tom Theys": {
+      "orcid": "0000-0001-7595-3234"
+    }
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.6084/m9.figshare.28319411.v1",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.1038/s41467-025-67077-w",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm000562",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm000562",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    }
+  ],
+  "title": "Vanhoyland-LOC-perception: Utah-array recordings in human lateral occipital complex during five visual perception paradigms",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "ieeg"
+  ],
+  "resource_type_specific": "iEEG Dataset",
+  "sizes": [
+    "298 GB (231 files)"
+  ],
+  "formats": [
+    ".eeg",
+    ".json",
+    ".log",
+    ".m",
+    ".mat",
+    ".nev",
+    ".nex5",
+    ".py",
+    ".tsv",
+    ".vhdr",
+    ".vmrk"
+  ],
+  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital complex of four patients with refractory epilepsy. Recordings were obtained during five visual perception paradigms: object category presentation, non-scrambled versus scrambled images, backward masking, binocular rivalry, and flash suppression. The dataset includes broadband (30 kHz) and downsampled LFP (1 kHz) streams in BIDS format, plus original spike events, sorted single units and trial-aligned data in sourcedata.",
+  "methods_description": "Five 96-channel Utah arrays (Blackrock Neurotech) were implanted in lateral occipital cortex of four patients at University Hospitals Leuven. Raw data were sampled at 30 kHz (ns6) and downsampled LFP at 1 kHz (ns2). Multi-unit events were detected at a threshold of -3 SD of the noise, and single units were sorted offline. A photodiode on analog input 2 provided synchronization with the task logs. Blackrock NSx files were losslessly repackaged as BrainVision files.",
+  "keywords": [
+    {
+      "term": "intracortical recording"
+    },
+    {
+      "term": "Utah array"
+    },
+    {
+      "term": "lateral occipital complex"
+    },
+    {
+      "term": "visual consciousness"
+    },
+    {
+      "term": "multi-unit activity"
+    },
+    {
+      "term": "local field potential"
+    },
+    {
+      "term": "binocular rivalry"
+    },
+    {
+      "term": "Epilepsy",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+    }
+  ],
+  "source_hash": "d5fdddb71631a87f27d75b8c79267eccda8c4c1d7f010d662727a7f080d4cac0"
+}
