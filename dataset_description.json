@@ -1,5 +1,5 @@
 {
-  "Name": "Utah-array recordings in human lateral occipital complex during five visual perception paradigms (Vanhoyland-2025-single-10.1038/s41467-025-67077-w)",
+  "Name": "Utah-array recordings in human lateral occipital complex during five visual perception paradigms",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
@@ -40,5 +40,6 @@
     "binocular rivalry",
     "flash suppression",
     "category selectivity"
-  ]
+  ],
+  "Version": "1.0.1"
 }

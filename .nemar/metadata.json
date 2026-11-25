@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Utah-array recordings in human lateral occipital complex during five visual perception paradigms (Vanhoyland-2025-single-10.1038/s41467-025-67077-w)",
+  "title": "Utah-array recordings in human lateral occipital complex during five visual perception paradigms",
   "description": "Intracortical Utah-array recordings from five 96-channel microelectrode arrays implanted in the lateral occipital cortex of four refractory-epilepsy patients. Recordings were made during five visual perception paradigms: object category viewing, non-scrambled versus scrambled images, backward masking, binocular rivalry, and flash suppression. The dataset provides broadband (30 kHz) and LFP (1 kHz) streams, together with multi-unit and sorted single-unit data in sourcedata, to study single-neuron correlates of visual consciousness.",
   "methods_description": "Five 96-channel Blackrock Utah arrays were implanted in lateral occipital cortex of four patients. Broadband data were sampled at 30 kHz (ns6) and LFP at 1 kHz (ns2). Multi-unit events were detected at a threshold of -3 SD of the noise, and single units were sorted offline. Task timing was synchronized through photodiode events recorded on analog input 2.",
   "license": "CC-BY-4.0",
