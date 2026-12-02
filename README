@@ -95,3 +95,16 @@ the file". The affected recordings were re-converted with `code/nsx_fix.py` (emp
 again the original A/D counts, verified per file (payload sha256, MNE read-back, and a signal sanity check: per-channel
 std, lag-1 autocorrelation, neighbour correlation, sample count vs RecordingDuration). Their durations are shorter than
 in the first release (the misread included packet headers and the second segment's header bytes).
+
+## Citation and contact
+
+Michael Vanhoyland, Peter Janssen, Tom Theys. "Utah-array recordings in human lateral occipital complex during five visual perception paradigms". https://figshare.com/articles/dataset/28319411. This deposit is a signal-identical BIDS conversion of that release.
+
+## Licence and ethics status (2026-12-02)
+
+- Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
+- Ethics approvals recorded in dataset_description.json: Ethische Commissie Onderzoek UZ/KU Leuven, study number s53126 (paper methods).
+
+## At a glance
+
+- 4 participant(s); task(s): backwardmasking, backwardmaskingvar1, backwardmaskingvar2, binocularrivalry, category, flashsuppression, nscscr (conversion is signal-identical; details in Conversion below).
