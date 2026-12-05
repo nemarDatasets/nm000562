@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Perception human LOC: utah array recordings",
-  "description": "Intracortical Utah microelectrode array recordings from the human lateral occipital complex in four patients with refractory epilepsy. Five 96-channel arrays were implanted, and recordings were made during five visual perception paradigms: object category presentation, non-scrambled versus scrambled images, backward masking, binocular rivalry, and flash suppression. The BIDS iEEG dataset contains broadband (30 kS/s) and LFP (1 kS/s) streams repackaged losslessly from Blackrock NSx files, with original NEV, NEX5, log and trial-aligned MAT files in sourcedata.",
-  "methods_description": "Five 96-channel Blackrock Utah arrays were implanted in lateral occipital cortex of four epilepsy patients at University Hospitals Leuven. Broadband data were recorded at 30 kHz (ns6) with downsampled LFP at 1 kHz (ns2). Multi-unit events were detected at a threshold of -3 SD of the noise, and single units were sorted offline. A photodiode on analog input 2 provided synchronization with the task log files.",
+  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital complex of four refractory-epilepsy patients at University Hospitals Leuven. Data were acquired during five visual perception paradigms: object category presentation, non-scrambled vs scrambled images, backward masking, binocular rivalry, and flash suppression. The dataset supports study of single-neuron and population correlates of visual consciousness in human visual cortex. It is repackaged in BIDS iEEG format, with the raw broadband and LFP streams stored as BrainVision files.",
+  "methods_description": "Five 96-channel Blackrock Utah arrays were implanted in lateral occipital cortex of four patients. Broadband data were recorded at 30 kHz (ns6) and downsampled LFP at 1 kHz (ns2). Multi-unit activity was detected by thresholding at -3 SD of the noise, and single units were sorted offline. A photodiode on analog input 2 provided photo-event synchronization with the task logs. Blackrock NSx files were losslessly repackaged as BrainVision INT_16 recordings.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -29,16 +29,16 @@
       "term": "visual consciousness"
     },
     {
-      "term": "binocular rivalry"
-    },
-    {
-      "term": "backward masking"
+      "term": "multi-unit activity"
     },
     {
       "term": "local field potential"
     },
     {
-      "term": "iEEG"
+      "term": "binocular rivalry"
+    },
+    {
+      "term": "backward masking"
     }
   ],
   "related_identifiers": [
@@ -86,5 +86,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "8645cacf73b8ef3130be52ad8957dad16dc74746bfe1c6d981f075a32f11e47d"
+  "source_hash": "d904466df2f8bebe8c6ef7f62470590bdf9199bcab93d55fd616dac0ad2f96e9"
 }
