@@ -1,5 +1,5 @@
 {
-  "Name": "Utah-array recordings in human lateral occipital complex during five visual perception paradigms",
+  "Name": "Perception human LOC: utah array recordings",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
@@ -41,5 +41,5 @@
     "flash suppression",
     "category selectivity"
   ],
-  "Version": "1.0.3"
+  "Version": "1.0.4"
 }

@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Utah-array recordings in human lateral occipital complex during five visual perception paradigms",
+  "title": "Perception human LOC: utah array recordings",
   "description": "Intracortical Utah microelectrode array recordings from the human lateral occipital complex in four patients with refractory epilepsy. Five 96-channel arrays were implanted, and recordings were made during five visual perception paradigms: object category presentation, non-scrambled versus scrambled images, backward masking, binocular rivalry, and flash suppression. The BIDS iEEG dataset contains broadband (30 kS/s) and LFP (1 kS/s) streams repackaged losslessly from Blackrock NSx files, with original NEV, NEX5, log and trial-aligned MAT files in sourcedata.",
   "methods_description": "Five 96-channel Blackrock Utah arrays were implanted in lateral occipital cortex of four epilepsy patients at University Hospitals Leuven. Broadband data were recorded at 30 kHz (ns6) with downsampled LFP at 1 kHz (ns2). Multi-unit events were detected at a threshold of -3 SD of the noise, and single units were sorted offline. A photodiode on analog input 2 provided synchronization with the task log files.",
   "license": "CC-BY-4.0",
