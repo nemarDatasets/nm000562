@@ -101,7 +101,7 @@ in the first release (the misread included packet headers and the second segment
 
 ## Citation and contact
 
-Michael Vanhoyland, Peter Janssen, Tom Theys. "Utah-array recordings in human lateral occipital complex during five visual perception paradigms". https://figshare.com/articles/dataset/28319411. This deposit is a signal-identical BIDS conversion of that release.
+Michael Vanhoyland, Peter Janssen, Tom Theys. "Utah-array recordings in human lateral occipital complex during five visual perception paradigms". https://figshare.com/articles/dataset/28319411. This deposit is a converted from upstream recordings BIDS conversion of that release.
 
 ## Licence and ethics status (2026-12-02)
 
@@ -110,7 +110,7 @@ Michael Vanhoyland, Peter Janssen, Tom Theys. "Utah-array recordings in human la
 
 ## At a glance
 
-- 4 participant(s); task(s): backwardmasking, backwardmaskingvar1, backwardmaskingvar2, binocularrivalry, category, flashsuppression, nscscr (conversion is signal-identical; details in Conversion below).
+- 4 participant(s); task(s): backwardmasking, backwardmaskingvar1, backwardmaskingvar2, binocularrivalry, category, flashsuppression, nscscr (conversion is converted from upstream recordings; details in Conversion below).
 
 ## Conversion
 
