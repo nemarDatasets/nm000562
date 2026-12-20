@@ -1,4 +1,4 @@
-"""o5c lane B (figshare + zenodo) shared helpers, run inside Voyager Jobs. Builds on b3w3_common / b2zen_common.
+"""Shared helpers for the figshare BIDS conversion.
 EDF header + annotation parsing (byte level, no decoding of signal data), verbatim copies with sha256, EDF header scrub
 (patient/recording identification fields + day -> 01) that leaves every data record byte-identical, channels.tsv writer,
 electrodes n/a writer, dataset_description / README helpers, report writer."""
@@ -7,11 +7,11 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from b3w3_common import wtsv, wjson, write_vhdr, sha256_file, add_electrodes_na  # noqa: F401,E402
+from bids_common import wtsv, wjson, write_vhdr, sha256_file, add_electrodes_na  # noqa: F401,E402
 
-R = os.environ.get("R", "/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005")
-OPEN500 = os.path.join(R, "work", "open500")
-WORKB = os.path.join(R, "work", "o5c_B")
+R = os.environ.get("R", "<PATH_TO_WORK>")
+OPEN500 = os.path.join(R, "work", "src_extract")
+WORKB = os.path.join(R, "work", "bids_build")
 CH_COLS = ["name", "type", "units", "low_cutoff", "high_cutoff", "sampling_frequency", "reference", "group", "status", "status_description", "description"]
 
 
@@ -121,14 +121,14 @@ def edf_annotations(p, hdr=None, encoding=None):
 
 def edf_identifiers_safe(patient, recording):
     """Conservative placeholder check for an EDF+ patient/recording header field pair, patched
-    2026-10-12 after nm000472 (src-generic-12): the previous check in o5c_B_conv_generic12.py
+    after an earlier identifier-screen failure: the previous check
     used a hand-written regex that assumed any 'patient_<digits>' code and the literal word
     'name' were safe placeholders, so it skipped scrubbing. NEMAR's own identifier-scan does
     not special-case either: its stopword list for the patient.code/patient.name slots does
     NOT include 'name' (unlike the generic free-text check), so a literal 'name' placeholder
     is flagged as an identifying name; and a digit/underscore code such as 'patient_2_3_17'
     can itself be mis-read as a day/month/year date by the scanner's date-candidate regex
-    (independent of whether the real birthdate slot is already anonymised). nm000472's header
+    (independent of whether the real birthdate slot is already anonymised). the header of that earlier file
     had both: a 'patient_<n>_<n>_<n>'-style code (flagged as a birthdate pattern) and a literal
     'name' token (flagged as a name), while the actual birthdate slot was already a correctly
     anonymised '01-JAN-yyyy'; NEMAR's identifier screen still blocked the deposit

@@ -1,5 +1,5 @@
 {
   "acq_time": {
-    "Description": "NSx time origin (Blackrock, UTC) of the 30 kS/s .ns6 file (also used for the paired .ns2 LFP file, most of which were re-written by the authors later and carry the re-write time), with month and day set to 01 January (privacy rule of this redistribution, ADR 0091); year and time of day kept"
+    "Description": "NSx time origin (Blackrock, UTC) of the 30 kS/s .ns6 file (also used for the paired .ns2 LFP file, most of which were re-written by the authors later and carry the re-write time), with month and day set to 01 January (privacy rule of this redistribution); year and time of day kept"
   }
 }

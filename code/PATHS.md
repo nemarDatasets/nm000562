@@ -1,10 +1,10 @@
-# Absolute paths in `code/` (close-out, 3 Nov 2026)
+# Placeholders in `code/`
 
-The conversion scripts were run on Voyager (SDSC) inside Kubernetes Jobs and keep the paths of that environment. They are listed here instead of being edited, so the scripts stay exactly as run. To re-run a script, replace each path with the location named in the last column.
+The scripts take their working directory from the environment variable `R`, with a placeholder default. Set `R` to a directory you control before running them.
 
-| file | line | path as written | what it is / what to use |
+| file | variable | placeholder | replace with |
 |---|---|---|---|
-| `code/b3w3_common.py` | 5 | `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005` | campaign root on Voyager (`$R`/`W`); replace with your own working directory |
-| `code/cv1014s1_convert.py` | 21 | `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005` | campaign root on Voyager (`$R`/`W`); replace with your own working directory |
-| `code/cv1014s1_convert.py` | 31 | `harness/cv1014s1_convert.py` | shipped here as `code/cv1014s1_convert.py` |
-| `code/o5c_B_common.py` | 12 | `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005` | campaign root on Voyager (`$R`/`W`); replace with your own working directory |
+| `code/convert_to_bids.py` | `R` (default) | `<PATH_TO_WORK>` | your working directory |
+| `code/bids_common_figshare.py` | `R` (default) | `<PATH_TO_WORK>` | your working directory |
+| `code/bids_common.py` | `R` (default) | `<PATH_TO_WORK>` | your working directory |
+| `code/convert_to_bids.py` | `X`, `W` | `$R/work/src_extract`, `$R/work/figshare_28319411` | input extraction and output directories under `R` |

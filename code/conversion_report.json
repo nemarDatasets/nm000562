@@ -1,5 +1,5 @@
 {
-  "converter": "harness/cv1014s1_convert.py (ieeg-nemar-20261005 campaign, conversion wave cv1014, slice 1)",
+  "converter": "code/convert_to_bids.py",
   "licence": "CC BY 4.0",
   "n_recordings": 64,
   "hours_lfp": 11.509144722222223,

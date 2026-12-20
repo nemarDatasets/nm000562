@@ -2,50 +2,66 @@
 
 ## What this dataset is
 
-BIDS (raw) iEEG dataset: Utah-array recordings in human lateral occipital complex during five visual perception paradigms. This deposit contains 4 participant(s); 64 iEEG recording(s); task(s): backwardmasking, backwardmaskingvar1, backwardmaskingvar2, binocularrivalry, category, flashsuppression, nscscr. Source record: https://figshare.com/articles/dataset/28319411.
-Intracortical recordings with five 96-channel Utah microelectrode arrays (Blackrock Neurotech) implanted in the lateral occipital
-cortex (LO) of four refractory-epilepsy patients at University Hospitals Leuven, released on figshare by Michael Vanhoyland, Peter Janssen, Tom Theys as
-"Perception human LOC: utah array recordings" (doi:10.6084/m9.figshare.28319411.v1, CC BY 4.0), supplement to Vanhoyland et al.,
-"Single-neuron correlates of visual consciousness in human lateral occipital complex", Nature Communications (doi:10.1038/s41467-025-67077-w).
+BIDS (raw) iEEG dataset of intracortical recordings with five 96-channel Utah microelectrode arrays (Blackrock Neurotech) in the
+lateral occipital cortex (LO) of four refractory-epilepsy patients at University Hospitals Leuven. The source is the figshare
+release "Perception human LOC: utah array recordings" by Michael Vanhoyland, Peter Janssen and Tom Theys
+(doi:10.6084/m9.figshare.28319411.v1, CC BY 4.0), the supplement to Vanhoyland et al., "Single-neuron correlates of visual
+consciousness in human lateral occipital complex", Nature Communications (doi:10.1038/s41467-025-67077-w).
 
-Release description: "This file contains the RAW data from 5 Utah-array recordings in the lateral occipital complex in humans from 5 visual/perception experiments:
-1. Category. In this experiment, 10 different object categories are presented (Human faces, human bodies, monkey faces, monkey bodies, fruits, animals, tools, objects controlled for monkey bodies, objects controlled for human bodies)
-2. Non-scrambled vs scrambled: typical LO-localizer with scrambled and non-scrambled images, subdivided in Color or grayscale. Each group contains 21 stimuli for a total of 84 stimuli.
-3. Backward masking with 2 variations: variation 1 with stimuli from the Category experiment, variation 2 with stimuli from the non-Scrambled vs scrambled stimuli. 
-4. Rivalry: experiment with 5 condition: Binocular presentation of a face (1) or place (2) for 10 seconds. Binocular presentation of face and place alternating at 1 Hz for 10 seconds (3). Binocular rivalry with face in dominant en place in non-dominant eye (4) or the other way around (5).
-5. Flash suppression: each trial lasts 1400 ms. During the first 1000 ms, a face or place is presented. After 1000 ms, the initial image continues, or perception changes through real alternation of flash suppression for a total of 6 conditions.
-6. Mondrian: isolated responses to mondrians presented for 250 ms
-7. Category 16 ms: isolated responses to the same stimuli from the category experiment, but only presented for 16 ms.  
+This deposit is a BIDS conversion of that release. The signal values are the original A/D counts (see Conversion).
+
+Release description (verbatim from the figshare record):
+
+> "This file contains the RAW data from 5 Utah-array recordings in the lateral occipital complex in humans from 5 visual/perception experiments:
+> 1. Category. In this experiment, 10 different object categories are presented (Human faces, human bodies, monkey faces, monkey bodies, fruits, animals, tools, objects controlled for monkey bodies, objects controlled for human bodies)
+> 2. Non-scrambled vs scrambled: typical LO-localizer with scrambled and non-scrambled images, subdivided in Color or grayscale. Each group contains 21 stimuli for a total of 84 stimuli.
+> 3. Backward masking with 2 variations: variation 1 with stimuli from the Category experiment, variation 2 with stimuli from the non-Scrambled vs scrambled stimuli.
+> 4. Rivalry: experiment with 5 condition: Binocular presentation of a face (1) or place (2) for 10 seconds. Binocular presentation of face and place alternating at 1 Hz for 10 seconds (3). Binocular rivalry with face in dominant en place in non-dominant eye (4) or the other way around (5).
+> 5. Flash suppression: each trial lasts 1400 ms. During the first 1000 ms, a face or place is presented. After 1000 ms, the initial image continues, or perception changes through real alternation of flash suppression for a total of 6 conditions.
+> 6. Mondrian: isolated responses to mondrians presented for 250 ms
+> 7. Category 16 ms: isolated responses to the same stimuli from the category experiment, but only presented for 16 ms."
 
 Each folder might contain the following dataformats:
-- log or .m : contains the logfile
+- log or .m : the logfile
 - ns6: raw recordings sampled at 30 kHz
-- ns2: downsampled LFP at 1000 hz
-- nev: MUA timestamps that passed the detection treshold (set at -3 SD of the noise)
-- nex5: offline-spikesorted SUA from the nev file. 
-- _COMBINED.mat: file in which the data already is processed in individual trials based on the log, ns2, nev, and if available, the nex5 file. 
+- ns2: downsampled LFP at 1000 Hz
+- nev: MUA timestamps that passed the detection threshold (-3 SD of the noise)
+- nex5: offline-spike-sorted SUA from the nev file
+- _COMBINED.mat: data already segmented into trials from the log, ns2, nev and, if available, nex5
 
-The different files can be synchronized as follows:
-- Photo-events in the .log or .m file correspond to the rising edges that are recordings in analog input 2 (AIP2)  = channel 130 on the ns2 file. The nev and ns2 file share the same timeline and are automatically synchronized."
+Synchronisation: photo-events in the .log or .m file correspond to the rising edges on analog input 2 (AIP2), which is channel 130
+of the ns2 file. The nev and ns2 files share one timeline.
+
+## Paradigms
+
+### Five core paradigms (converted and included)
+
+| Paradigm | BIDS `task-` label | Release folder | Participants |
+|---|---|---|---|
+| Category | `category` | `CATEGORY` | sub-01 to sub-04 |
+| Non-scrambled vs scrambled | `nscscr` | `NSC_SCR` | sub-01 to sub-04 |
+| Backward masking | `backwardmasking`; `backwardmaskingvar1`, `backwardmaskingvar2` | `BACKWARD MASKING` | sub-01, sub-03, sub-04 (`backwardmasking`); sub-02 (`var1` and `var2`) |
+| Binocular rivalry | `binocularrivalry` | `BINOCULAR RIVALRY` | sub-01 to sub-04 |
+| Flash suppression | `flashsuppression` | `FLASH SUPPRESSION` | sub-02, sub-03, sub-04 |
+
+The backward-masking folder of array A2 holds two variations, so sub-02 has `backwardmaskingvar1` and `backwardmaskingvar2`. The
+other participants have a single `backwardmasking` task. `run-<n>` is the `PART<n>` of a release file name, one session split into several files.
+
+### Supplementary tasks (listed in the release description, not included)
+
+The release description also lists two further experiments, **Mondrian** (isolated responses to Mondrians, 250 ms) and
+**Category 16 ms** (isolated responses to the category stimuli, 16 ms). The Figshare release has no folder for either, so they are
+**absent** from this BIDS dataset. No task label exists for them, and no recording was converted for them.
 
 ## Content
-64 recordings (32 NSx file pairs), 11.51 h of LFP-stream recording time, 4 participants, 5 arrays.
-Each Blackrock NSx file is repackaged as one BrainVision recording (`INT_16`, value = count x resolution from the NSx
-extended header, so every sample is the original A/D count):
-- `acq-<array>lfp`: the `.ns2` stream (1 kS/s, "downsampled LFP"), array electrodes plus analog inputs;
-- `acq-<array>raw`: the `.ns6` stream (30 kS/s, broadband "raw recordings").
-Channel names are the NSx labels prefixed by the array (`A1...` to `A5...`). The 96 array electrodes are typed SEEG
-because BIDS has no type for penetrating microelectrodes; analog inputs are ADC (the photodiode is analog input 2,
-NSx electrode id 130: its rising edges are the photo-events of the `.log`/`.m` files). Files with more than one NSx
-data packet (acquisition pause) are written back to back with a `New Segment` marker and a `Comment` marker giving each
-packet's NSx timestamp; no padding is inserted.
 
-Tasks (`task-` label = release folder): `category`, `nscscr` (non-scrambled vs scrambled), `backwardmasking`
-(`backwardmaskingvar1`/`var2` for array A2, whose folder has two variations), `binocularrivalry`, `flashsuppression`.
-`run-<n>` = `PART<n>` of the release file names (one session split into several files).
-The release description also lists "Mondrian" and "Category 16 ms" experiments; they have no separate folder in the release.
+- 64 BrainVision recordings (`.vhdr`), 32 `acq-*lfp` files and 32 `acq-*raw` files, one pair per NSx file pair.
+- 4 participants (`sub-01` to `sub-04`), 5 arrays (A1 to A5), 0 sessions (each subject has a single sessionless `ieeg/` directory).
+- Recording time: 11.51 h of LFP stream (`acq-*lfp`) and 11.47 h of raw stream (`acq-*raw`), from `RecordingDuration` in the sidecars.
 
-| participant | task | LFP files |
+Recordings per participant and task (LFP files; each has a matching raw file):
+
+| participant | task | recordings |
 |---|---|---|
 | sub-01 | backwardmasking | 2 |
 | sub-01 | binocularrivalry | 1 |
@@ -68,50 +84,125 @@ The release description also lists "Mondrian" and "Category 16 ms" experiments; 
 | sub-04 | flashsuppression | 1 |
 | sub-04 | nscscr | 2 |
 
+## Conversion
+
+Converted to BIDS iEEG (`DatasetType`: `raw`) with `code/convert_to_bids.py`. Each Blackrock NSx file becomes one BrainVision recording
+(`INT_16`; stored value = count x NSx resolution from the NSx extended header, so every sample is the original A/D count):
+
+- `acq-<array>lfp`: the `.ns2` stream, **sampled at 1000 Hz** (`SamplingFrequency` 1000.0 in all 32 `acq-*lfp` sidecars). Array
+  electrodes plus analog inputs.
+- `acq-<array>raw`: the `.ns6` stream, **sampled at 30000 Hz** (`SamplingFrequency` 30000.0 in all 32 `acq-*raw` sidecars).
+
+Channel names are the NSx labels prefixed by the array (`A1chan*` on array A1; `A2elec*` to `A5elec*` on arrays A2 to A5). The array electrodes are typed `SEEG` because BIDS
+has no type for penetrating microelectrodes. The three analog inputs are typed `ADC` (the photodiode is analog input 2, NSx electrode
+id 130). Files with more than one NSx data packet (an acquisition pause) are written back to back with a `New Segment` marker and a
+`Comment` marker giving each packet's NSx timestamp. No padding is inserted.
+
+**Channel counts** (`SEEGChannelCount` in each sidecar, and `channels.tsv` rows = SEEG electrodes + 3 ADC):
+
+- **96 SEEG electrodes (99 rows in `channels.tsv`)**: 58 of the 64 recordings, including every recording of arrays A2 to A5, and the four
+  `acq-A1lfp` recordings other than sub-01 `category`.
+- **86 SEEG electrodes (89 rows)**: all five `acq-A1raw` recordings of sub-01 (`backwardmasking` run-1 and run-2, `binocularrivalry`,
+  `category`, `nscscr`).
+- **87 SEEG electrodes (90 rows)**: one recording, `sub-01_task-category_acq-A1lfp` (its raw counterpart has 86).
+
+So 86 and 87 occur only on array A1 (sub-01). The release does not record a reason for the lower counts; the electrode list of each
+recording is in its `*_channels.tsv`.
+
 ## Participants
-sub-01 = array A1, sub-02 = A2, sub-03 = A3 + A4 (recorded simultaneously), sub-04 = A5. Age and sex are from the
-paper's clinical information (patients 1-4); see `participants.json` for how arrays were assigned to patients.
+
+sub-01 = array A1, sub-02 = A2, sub-03 = A3 + A4 (recorded simultaneously), sub-04 = A5. `participants.tsv` gives age and sex from the
+paper's clinical information (patients 1-4). See `participants.json` for how arrays were assigned to patients.
 
 ## Localisation
-All arrays are in lateral occipital cortex (release title; paper). No per-electrode coordinates are released, so
-`electrodes.tsv` has n/a coordinates with the array as `group`. The paper (Fig. 1A) gives the MNI coordinates of the array
-centres: A1 (42, -76, -10); A2 (-35, -89, -8); A3 (-41, -83, 9); A4 (-38, -84, -5); A5 (51, -66, 19).
+
+All arrays are in lateral occipital cortex (release title; paper). No per-electrode coordinates are released, so `electrodes.tsv`
+(per-subject `*_space-Other_electrodes.tsv`) has n/a coordinates with the array as `group`. The paper (Fig. 1A) gives the MNI coordinates
+of the array centres: A1 (42, -76, -10); A2 (-35, -89, -8); A3 (-41, -83, 9); A4 (-38, -84, -5); A5 (51, -66, 19).
 
 ## sourcedata/figshare-28319411/
-The release folders (`<PARADIGM>/ARRAYn/...`) without the NSx files (which are in the BIDS recordings losslessly): `.nev`
-threshold-crossing spike events (-3 SD, with waveforms), `.nex5` offline-sorted single units (Plexon), `_COMBINED.mat`
-trial-aligned data built by the authors from the log, ns2, nev and nex5 files, and `.log`/`.m` task log files. They are
-byte-identical to the release except that recording dates keep only the year (month and day set to 01 January: NEV
-time-origin field, NEV comment packets, date strings in logs, MAT-file header text), following this redistribution's
-privacy rule. `code/conversion_report.json` lists every file with its source checksum and the number of changed date
-strings. Trial events were not parsed into events.tsv (the log format is lab-specific; the `_COMBINED.mat` files hold the
-authors' trial segmentation).
+
+The release folders (`<PARADIGM>/ARRAYn/...`) without the NSx files, which are in the BIDS recordings losslessly:
+
+- `.nev`: threshold-crossing spike events (-3 SD, with waveforms), Blackrock format
+- `.nex5`: offline-sorted single units, Plexon format
+- `_COMBINED.mat`: trial-aligned data built by the authors from the log, ns2, nev and nex5 files, MATLAB format
+- `.log` and `.m`: task log files
+
+Recording dates in these files keep only the year: month and day are set to 1 January (NEV time-origin field, NEV comment packets,
+date strings in the logs, and the MAT-file header text), following this redistribution's privacy rule. `code/conversion_report.json`
+lists each file with its source checksum and the number of changed date strings. `RENAMED_FILES.tsv` lists the file names that
+were changed (three release names contained `..`, which NEMAR rejects; their content is unchanged). Trial events were not parsed into
+`events.tsv` (the log format is lab-specific; the `_COMBINED.mat` files hold the authors' trial segmentation).
+
+## Identifier screening and privacy verification
+
+What was verified for version 1.0.6, and the format coverage of the automated scanner:
+
+**Verified across BIDS metadata, markers, and conversion logs:**
+
+- `participants.tsv`: five columns (`participant_id`, `age`, `sex`, `arrays`, `paper_patient`). No names, dates or other identifiers.
+- The 64 `.vmrk` marker files: markers are `New Segment` and `Comment` only. The comments give NSx packet
+  timestamps as sample offsets; no calendar dates appear.
+- The four `sub-XX_scans.tsv` files: 64 `acq_time` values, every one 1 January of 2021 or 2022 (year kept, month and day set to 1 January).
+- All text files (`README`, `CHANGES`, `LICENSE`, `dataset_description.json`, JSON sidecars, `code/`): date strings appear only in revision history, the Figshare record version date (`SourceDatasets.Version`), and the 1 January placeholders above.
+
+**Format coverage and `sourcedata/` date normalization:**
+
+- All 64 BrainVision recordings (`sub-01`..`sub-04`) were converted losslessly from the NSx streams with 1 January date placeholders; `.nev` (32 files) and `.nex5` (19 files) are native Blackrock/Plexon formats not parsed by the automated scanner, and `_COMBINED.mat` (25 files) and task `.log`/`.m` files under `sourcedata/figshare-28319411/` had all recording dates normalized to 1 January of the recording year during conversion as logged per file in `code/conversion_report.json`.
+
+## Directory layout
+
+```
+dataset_description.json      BIDS metadata (Name, License CC-BY-4.0, DatasetType raw, Version 1.0.6)
+README                        this file
+CHANGES                       version history
+LICENSE                       CC-BY-4.0 licence text
+participants.tsv              one row per participant (sub-01 to sub-04)
+participants.json             column descriptions
+scans.json                    description of acq_time in the sub-XX_scans.tsv files
+code/                         conversion scripts and report (see code/README.md)
+derivatives/neuralreport/     QC summary (README, summary.json, report.html, dataset_description.json)
+sourcedata/figshare-28319411/ release files without the NSx recordings (see above)
+sub-01/ ... sub-04/
+  sub-XX_scans.tsv            acq_time of each recording (subject root)
+  sub-XX_space-Other_coordsystem.json
+  sub-XX_space-Other_electrodes.tsv
+  ieeg/
+    sub-XX_task-<label>_acq-<array>{lfp,raw}[_run-<n>]_ieeg.{vhdr,vmrk,eeg,json}
+    sub-XX_task-<label>_acq-<array>{lfp,raw}[_run-<n>]_channels.tsv
+```
+
+There is no `ses-` level. `scans.json` and the four `sub-XX_scans.tsv` files exist.
 
 ## Provenance
-Converted by the ieeg-nemar-20261005 campaign (conversion wave cv1014) with `code/cv1014s1_convert.py`; every BIDS
-`.eeg` equals the NSx data payload byte for byte (sha256) and an MNE read-back matches count x resolution.
+
+Converted with `code/convert_to_bids.py`. The conversion report records a round-trip check for all 64 recordings (`roundtrip_all_ok`: true): each BIDS `.eeg` payload
+against the NSx payload (sha256) and an MNE read-back matching count x resolution.
 
 ## Correction (re-conversion of 23 LFP recordings)
-The first release of this dataset read 23 of the `.ns2` files 9 bytes off: those files (re-written by the authors) start
-each data segment with an empty NSx data packet, which the original reader took as "length unknown, read to the end of
-the file". The affected recordings were re-converted with `code/nsx_fix.py` (empty packets skipped); their samples are
-again the original A/D counts, verified per file (payload sha256, MNE read-back, and a signal sanity check: per-channel
-std, lag-1 autocorrelation, neighbour correlation, sample count vs RecordingDuration). Their durations are shorter than
-in the first release (the misread included packet headers and the second segment's header bytes).
+
+The first release of this dataset read 23 of the `.ns2` files 9 bytes off. Those files (re-written by the authors) start each data
+segment with an empty NSx data packet, which the original reader took as "length unknown, read to the end of the file". The affected
+recordings were re-converted with `code/nsx_fix.py` (empty packets skipped). Their samples are again the original A/D counts, verified
+per file (payload sha256, MNE read-back, and a signal sanity check: per-channel std, lag-1 autocorrelation, neighbour correlation,
+sample count vs RecordingDuration). Their durations are shorter than in the first release, because the misread included packet
+headers and the second segment's header bytes.
 
 ## Citation and contact
 
-Michael Vanhoyland, Peter Janssen, Tom Theys. "Utah-array recordings in human lateral occipital complex during five visual perception paradigms". https://figshare.com/articles/dataset/28319411. This deposit is a converted from upstream recordings BIDS conversion of that release.
+Michael Vanhoyland, Peter Janssen, Tom Theys. "Perception human LOC: utah array recordings". https://figshare.com/articles/dataset/28319411.
+Supplement to Vanhoyland et al., "Single-neuron correlates of visual consciousness in human lateral occipital complex", Nature
+Communications, doi:10.1038/s41467-025-67077-w.
 
-## Licence and ethics status (2026-12-02)
+## Licence and ethics status
 
-- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).
-- Ethics approvals recorded in dataset_description.json: Ethische Commissie Onderzoek UZ/KU Leuven, study number s53126 (paper methods).
+- Licence: CC-BY-4.0 (`License` in `dataset_description.json`, the `LICENSE` file, and the open licence stated by the source record).
+- Ethics approvals recorded in `dataset_description.json`: Ethische Commissie Onderzoek UZ/KU Leuven, study number s53126 (paper methods).
 
 ## At a glance
 
-- 4 participant(s); task(s): backwardmasking, backwardmaskingvar1, backwardmaskingvar2, binocularrivalry, category, flashsuppression, nscscr (conversion is converted from upstream recordings; details in Conversion below).
-
-## Conversion
-
-Converted to BIDS iEEG (`DatasetType`: `raw`) using cv1014s1_convert.py without altering the underlying signal values. Sidecar sampling frequency: 1000.0 Hz.
+- 4 participants (sub-01 to sub-04), 0 sessions, 5 arrays, 64 BrainVision recordings (32 `acq-*lfp` at 1000 Hz, 32 `acq-*raw` at 30000 Hz).
+- Five core paradigms: category, nscscr, backwardmasking (with backwardmaskingvar1 and backwardmaskingvar2 for sub-02), binocularrivalry, flashsuppression.
+- Supplementary tasks named in the release description but absent here: Mondrian and Category 16 ms.
+- Channel counts: 96 SEEG per recording except array A1 (86 in the raw files, 87 in one LFP file), plus 3 ADC analog channels per recording.

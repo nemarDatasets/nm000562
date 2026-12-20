@@ -1,9 +1,14 @@
 # Conversion code
 
-## Shipped helpers and provenance (close-out, 3 Nov 2026)
+## Files
 
-Conversion scripts: `code/cv1014s1_convert.py`.
+- `convert_to_bids.py`: converts the figshare release (28319411) to BIDS iEEG. Modes: `convert <PARADIGM>` and `finalize`.
+- `bids_common_figshare.py`: helpers for the figshare conversion (EDF/annotation parsing, sidecar and README writers, report writer).
+- `bids_common.py`: TSV/JSON writers and the BrainVision header writer used by the helpers above.
+- `nsx_fix.py`: NSx reader that skips empty data packets, plus the per-recording signal sanity check.
+- `conversion_report.json`: per-file source checksums, date-normalisation counts, and round-trip results.
+- `PATHS.md`: the placeholders to set before re-running the scripts.
 
-Third-party Python packages imported (not shipped): `h5py`, `mne`, `numpy`. Every other import resolves to the Python standard library or to a file in this `code/` folder.
+Imports: `convert_to_bids.py` imports `bids_common_figshare`, which imports `bids_common`. `nsx_fix.py` is standalone. All imports resolve to these files, the Python standard library, or the third-party packages `numpy`, `mne`, and `h5py`.
 
-The scripts contain absolute paths of the conversion environment; `PATHS.md` lists each one and what to use instead. The scripts themselves are unchanged.
+The scripts read their working directory from the environment variable `R` (see `PATHS.md`). They were not edited for this release beyond renaming and removing campaign labels.

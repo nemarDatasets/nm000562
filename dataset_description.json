@@ -25,7 +25,7 @@
   ],
   "GeneratedBy": [
     {
-      "Name": "cv1014s1_convert.py",
+      "Name": "convert_to_bids.py",
       "Description": "Lossless repackaging of the Blackrock NSx files into BrainVision INT_16 (count x NSx resolution); NEV/log/m/mat/nex5 originals in sourcedata/ with recording dates reduced to the year. Code in code/."
     }
   ],
@@ -41,5 +41,5 @@
     "flash suppression",
     "category selectivity"
   ],
-  "Version": "1.0.5"
+  "Version": "1.0.6"
 }

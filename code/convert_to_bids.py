@@ -1,10 +1,10 @@
-"""cv1014 slice 1: d1k-loc-utah (figshare 28319411, Vanhoyland/Janssen/Theys, "Perception human LOC: utah array recordings",
-CC BY 4.0) -> iEEG-BIDS. Run INSIDE Voyager Jobs.
+"""Convert figshare 28319411 (Vanhoyland/Janssen/Theys, "Perception human LOC: utah array recordings",
+CC BY 4.0) to iEEG-BIDS. Set env R to the working directory (see code/PATHS.md).
 
 Modes
-  python cv1014s1_convert.py convert <PARADIGM> [nproc]   one paradigm folder (CATEGORY, NSC_SCR, "BACKWARD MASKING",
+  python convert_to_bids.py convert <PARADIGM> [nproc]   one paradigm folder (CATEGORY, NSC_SCR, "BACKWARD MASKING",
                                                          "BINOCULAR RIVALRY", "FLASH SUPPRESSION"): NSx -> BrainVision + sourcedata
-  python cv1014s1_convert.py finalize                    top-level files, participants, scans, electrodes, README, report
+  python convert_to_bids.py finalize                    top-level files, participants, scans, electrodes, README, report
 
 Signals: every Blackrock NSx file (.ns2 1 kS/s LFP, .ns6 30 kS/s broadband) becomes one BrainVision recording, INT_16 with the
 per-channel NSx resolution, so every stored value is the original A/D count (the NSx data payload is int16 multiplexed, i.e.
@@ -13,23 +13,22 @@ Sourcedata (sourcedata/figshare-28319411/<PARADIGM>/ARRAYn/...): NEV (time origi
 text logs/.m (dates -> YYYY-01-01), _COMBINED.mat (MAT userblock 'Created on' -> 'Jan 01 YYYY'), nex5 hardlinked when no
 date/identifier is found in its header. NSx originals are NOT copied (lossless in the BIDS recordings; their headers carry
 the full recording date).
-Privacy rule (ADR 0091): recording dates keep the year only (month and day -> 01 January), time of day kept."""
+Privacy rule: recording dates keep the year only (month and day -> 01 January), time of day kept."""
 import calendar, glob, hashlib, json, os, re, shutil, struct, sys, datetime
 from multiprocessing import Pool
 import numpy as np
 
-R = os.environ.get("R", "/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005")
-sys.path.insert(0, os.path.join(R, "harness"))
-from o5c_B_common import wtsv, wjson, write_vhdr, write_channels, ieeg_sidecar, dataset_description, bidsignore, wjson_any, sha256_file  # noqa
+R = os.environ.get("R", "<PATH_TO_WORK>")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bids_common_figshare import wtsv, wjson, write_vhdr, write_channels, ieeg_sidecar, dataset_description, bidsignore, wjson_any, sha256_file  # noqa
 
-X = os.path.join(R, "work/open500/d1k-003/_x")
-W = os.path.join(R, "work/d1k-loc-utah")
+X = os.path.join(R, "work/src_extract/_x")
+W = os.path.join(R, "work/figshare_28319411")
 OUT = os.path.join(W, "bids"); REP = os.path.join(W, "reports"); RREC = os.path.join(REP, "rec")
 FIG = "28319411"; DOI = "10.6084/m9.figshare.28319411.v1"; URL = f"https://figshare.com/articles/dataset/{FIG}"
 PAPER_DOI = "10.1038/s41467-025-67077-w"
 SD = os.path.join(OUT, "sourcedata", f"figshare-{FIG}")
-CONV = "harness/cv1014s1_convert.py (ieeg-nemar-20261005 campaign, conversion wave cv1014, slice 1)"
-CONV_OLD = "conversion wave 2026-10-14, slice 1"
+CONV = "code/convert_to_bids.py"
 
 PARADIGMS = {"CATEGORY": "category", "NSC_SCR": "nscscr", "BACKWARD MASKING": "backwardmasking", "BINOCULAR RIVALRY": "binocularrivalry",
              "FLASH SUPPRESSION": "flashsuppression"}
@@ -425,12 +424,7 @@ def mode_finalize():
         scans.setdefault(r["sub"], []).append([f"ieeg/{r['stem']}_ieeg.vhdr", r["acq_time"]])
     for sub, rows in scans.items():
         wtsv(os.path.join(OUT, f"sub-{sub}", f"sub-{sub}_scans.tsv"), ["filename", "acq_time"], sorted(rows))
-    wjson(os.path.join(OUT, "scans.json"), {"acq_time": {"Description": "NSx time origin (Blackrock, UTC) of the 30 kS/s .ns6 file (also used for the paired .ns2 LFP file, most of which were re-written by the authors later and carry the re-write time), with month and day set to 01 January (privacy rule of this redistribution, ADR 0091); year and time of day kept"}})
-    # vhdr comment written by the convert jobs carried the conversion date: replace by the wave id (same file otherwise)
-    for v in glob.glob(os.path.join(OUT, "sub-*", "ieeg", "*.vhdr")):
-        t = open(v, encoding="utf-8").read()
-        if CONV_OLD in t:
-            open(v, "w", encoding="utf-8").write(t.replace(CONV_OLD, "conversion wave cv1014, slice 1"))
+    wjson(os.path.join(OUT, "scans.json"), {"acq_time": {"Description": "NSx time origin (Blackrock, UTC) of the 30 kS/s .ns6 file (also used for the paired .ns2 LFP file, most of which were re-written by the authors later and carry the re-write time), with month and day set to 01 January (privacy rule of this redistribution); year and time of day kept"}})
     # electrodes (no per-electrode coordinates released)
     for sub in sorted(scans):
         D = os.path.join(OUT, f"sub-{sub}", "ieeg"); names = []
@@ -450,11 +444,11 @@ def mode_finalize():
         "paper_patient": {"Description": "patient number in the paper. Array-to-patient assignment: patient 3 is the only patient with two arrays (paper); A3 and A4 recordings start within seconds of each other with equal durations (NSx time origins), and the array hemispheres from the paper's MNI coordinates match the clinical descriptions (A2 left with patient 2's left lesion, A5 right with patient 4's right resection). A1/A2/A5 -> patients 1/2/4 follows the chronological order of the NSx time origins."}})
     nrec = len(recs); hours = sum(r["duration_s"] for r in recs if r["kind"] == "lfp") / 3600
     wjson(os.path.join(OUT, "dataset_description.json"), dataset_description(
-        "Vanhoyland-LOC-perception: Utah-array recordings in human lateral occipital complex during five visual perception paradigms",
+        "Perception human LOC: utah array recordings",
         authors, "CC-BY-4.0", DOI, URL, [f"https://doi.org/{DOI}", f"https://doi.org/{PAPER_DOI}"],
         f"Cite the figshare dataset doi:{DOI} ({', '.join(authors)}) and Vanhoyland et al., 'Single-neuron correlates of visual consciousness in human lateral occipital complex', Nature Communications (doi:{PAPER_DOI}).",
         ["Ethische Commissie Onderzoek UZ/KU Leuven, study number s53126 (paper methods)"],
-        [{"Name": "cv1014s1_convert.py", "Description": "Lossless repackaging of the Blackrock NSx files into BrainVision INT_16 (count x NSx resolution); NEV/log/m/mat/nex5 originals in sourcedata/ with recording dates reduced to the year. Code in code/."}],
+        [{"Name": "convert_to_bids.py", "Description": "Lossless repackaging of the Blackrock NSx files into BrainVision INT_16 (count x NSx resolution); NEV/log/m/mat/nex5 originals in sourcedata/ with recording dates reduced to the year. Code in code/."}],
         keywords=["lateral occipital complex", "Utah array", "intracortical", "multi-unit activity", "local field potential", "visual consciousness", "backward masking", "binocular rivalry", "flash suppression", "category selectivity"],
         source_version=f"figshare version {rec.get('version', 'n/a')} ({rec.get('published_date', 'n/a')})"))
     desc = re.sub("<[^>]+>", " ", rec.get("description", "")).strip()
@@ -511,12 +505,12 @@ strings. Trial events were not parsed into events.tsv (the log format is lab-spe
 authors' trial segmentation).
 
 ## Provenance
-Converted by the ieeg-nemar-20261005 campaign (conversion wave cv1014) with `code/cv1014s1_convert.py`; every BIDS
+Converted with `code/convert_to_bids.py`; every BIDS
 `.eeg` equals the NSx data payload byte for byte (sha256) and an MNE read-back matches count x resolution.
 """)
     cd = os.path.join(OUT, "code"); os.makedirs(cd, exist_ok=True)
-    for f in ("cv1014s1_convert.py", "o5c_B_common.py", "b3w3_common.py"):
-        shutil.copyfile(os.path.join(R, "harness", f), os.path.join(cd, f))
+    for f in ("convert_to_bids.py", "bids_common_figshare.py", "bids_common.py"):
+        shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), os.path.join(cd, f))
     bidsignore(OUT, ["sourcedata/", "code/"])
     def pub_sd(s):
         o = {k: v for k, v in s.items() if not k.endswith("_private")}

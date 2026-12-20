@@ -1,7 +1,7 @@
-"""Shared NSx reader fix + signal sanity gate (ieeg-nemar campaign, 2026-10-14).
-read_nsx_fixed: drop-in for cv1014s1_convert.read_nsx. Empty data packets (npts == 0) are skipped instead of being read
+"""Shared NSx reader fix + signal sanity gate.
+read_nsx_fixed: drop-in for convert_to_bids.read_nsx. Empty data packets (npts == 0) are skipped instead of being read
 as 'length unknown -> to EOF'; npts is inferred only when it exceeds the bytes left. PTP layout (13-byte headers with
-npts == 1) is detected and refused (no file in the campaign has it per work/nsx_scan; add a reader before using one).
+npts == 1) is detected and refused (no file in this deposit has it; add a reader before using one).
 sanity(): per-recording gate on a written BrainVision INT_16 recording."""
 import os, re, struct, json
 import numpy as np
