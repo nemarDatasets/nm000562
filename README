@@ -122,12 +122,13 @@ of the array centres: A1 (42, -76, -10); A2 (-35, -89, -8); A3 (-41, -83, 9); A4
 
 ## sourcedata/figshare-28319411/
 
-The release folders (`<PARADIGM>/ARRAYn/...`) without the NSx files, which are in the BIDS recordings losslessly:
+Holds **110 upstream source files** across the five release paradigm directories (`<PARADIGM>/ARRAYn/...`, omitting only the NSx streams converted losslessly into BIDS above) plus two top-level manifest files:
 
-- `.nev`: threshold-crossing spike events (-3 SD, with waveforms), Blackrock format
-- `.nex5`: offline-sorted single units, Plexon format
-- `_COMBINED.mat`: trial-aligned data built by the authors from the log, ns2, nev and nex5 files, MATLAB format
-- `.log` and `.m`: task log files
+- `.nev` (**32 files**): threshold-crossing spike events (-3 SD, with waveforms), Blackrock format
+- `.nex5` (**19 files**): offline-sorted single units, Plexon format
+- `.mat` (**25 files**, including **19** `_COMBINED.mat` files): trial-aligned data built by the authors from the log, ns2, nev and nex5 files, MATLAB format
+- `.log` (**23 files**) and `.m` (**9 files**): task log files
+- `figshare_article_28319411.json` (**1 file**) and `RENAMED_FILES.tsv` (**1 file**)
 
 Recording dates in these files keep only the year: month and day are set to 1 January (NEV time-origin field, NEV comment packets,
 date strings in the logs, and the MAT-file header text), following this redistribution's privacy rule. `code/conversion_report.json`
@@ -198,7 +199,7 @@ Communications, doi:10.1038/s41467-025-67077-w.
 ## Licence and ethics status
 
 - Licence: CC-BY-4.0 (`License` in `dataset_description.json`, the `LICENSE` file, and the open licence stated by the source record).
-- Ethics approvals recorded in `dataset_description.json`: Ethische Commissie Onderzoek UZ/KU Leuven, study number s53126 (paper methods).
+- Ethics approvals recorded in `dataset_description.json`: Ethics Committee Research UZ / KU Leuven (Ethische Commissie Onderzoek UZ/KU Leuven), approved study number s53126 (paper methods).
 
 ## At a glance
 
