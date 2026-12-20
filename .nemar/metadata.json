@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Perception human LOC: utah array recordings",
-  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital complex of four patients with refractory epilepsy at University Hospitals Leuven. Patients performed visual perception tasks including object category presentation, scrambled versus non-scrambled images, backward masking, binocular rivalry and flash suppression. The data include raw 30 kHz recordings and 1 kHz local field potentials, and were collected to study single-neuron correlates of visual consciousness. They are converted to BIDS iEEG with BrainVision files.",
-  "methods_description": "Five Utah arrays (Blackrock Neurotech, 96 channels) were recorded in lateral occipital cortex of four patients. Raw signals were sampled at 30 kHz (ns6) and LFP at 1 kHz (ns2). Multi-unit activity was detected with a threshold of -3 SD of the noise, and spikes were sorted offline. A photodiode on analog input 2 synchronised stimulus events. Blackrock NSx files were repackaged losslessly into BrainVision INT_16 format.",
+  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital cortex of four refractory-epilepsy patients at University Hospitals Leuven. Participants performed visual perception experiments: object category viewing, scrambled versus non-scrambled images, backward masking, binocular rivalry, and flash suppression. The data include raw 30 kHz recordings and 1 kHz LFP streams, converted to BIDS iEEG from the original Blackrock files. The recordings support studies of single-neuron and population correlates of visual consciousness.",
+  "methods_description": "Recordings were made with Blackrock Neurotech Utah arrays, with NSx streams sampled at 30 kHz (ns6) and 1 kHz (ns2). Multi-unit activity was detected with a threshold of -3 SD of the noise, and offline spike-sorted single units were provided. Stimulus timing was synchronized using a photodiode on analog input 2. Blackrock NSx files were losslessly converted to BrainVision INT_16 format.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -38,7 +38,7 @@
       "term": "binocular rivalry"
     },
     {
-      "term": "iEEG"
+      "term": "backward masking"
     }
   ],
   "related_identifiers": [
@@ -87,5 +87,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "1ca8f1ee5f28df8562fcf097c2e1b2d9da267901041fe59dfdaf974febb52dd8"
+  "source_hash": "b94f28512c9df33194f98b6e1868ead6f9cb5a1cad4f93e18f0a53ee0f09baae"
 }
