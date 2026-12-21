@@ -138,15 +138,15 @@ were changed (three release names contained `..`, which NEMAR rejects; their con
 
 ## Identifier screening and privacy verification
 
-What was verified for version 1.0.6, and the format coverage of the automated scanner:
+What was verified for version 1.0.7, and the format coverage of the automated scanner:
 
 **Verified across BIDS metadata, markers, and conversion logs:**
 
 - `participants.tsv`: five columns (`participant_id`, `age`, `sex`, `arrays`, `paper_patient`). No names, dates or other identifiers.
 - The 64 `.vmrk` marker files: markers are `New Segment` and `Comment` only. The comments give NSx packet
   timestamps as sample offsets; no calendar dates appear.
-- The four `sub-XX_scans.tsv` files: 64 `acq_time` values, every one 1 January of 2021 or 2022 (year kept, month and day set to 1 January).
-- All text files (`README`, `CHANGES`, `LICENSE`, `dataset_description.json`, JSON sidecars, `code/`): date strings appear only in revision history, the Figshare record version date (`SourceDatasets.Version`), and the 1 January placeholders above.
+- The four `sub-XX_scans.tsv` files: all 64 `acq_time` values are set to `n/a` (recording dates and times redacted from scan tables).
+- All text files (`README`, `CHANGES`, `LICENSE`, `dataset_description.json`, JSON sidecars, `code/`): date strings appear only in revision history and the Figshare record version date (`SourceDatasets.Version`).
 
 **Format coverage and `sourcedata/` date normalization:**
 
@@ -155,7 +155,7 @@ What was verified for version 1.0.6, and the format coverage of the automated sc
 ## Directory layout
 
 ```
-dataset_description.json      BIDS metadata (Name, License CC-BY-4.0, DatasetType raw, Version 1.0.6)
+dataset_description.json      BIDS metadata (Name, License CC-BY-4.0, DatasetType raw, Version 1.0.7)
 README                        this file
 CHANGES                       version history
 LICENSE                       CC-BY-4.0 licence text

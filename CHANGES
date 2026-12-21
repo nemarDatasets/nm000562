@@ -1,3 +1,6 @@
+1.0.7	2026-12-21
+  - Redacted acq_time to 'n/a' across all four sub-XX_scans.tsv files (matching scans.json and README), removing YYYY-MM-DD timestamps from scan tables, and bumped Version to 1.0.7.
+
 1.0.6	2026-12-20
   - code/: renamed cv1014s1_convert.py to convert_to_bids.py, o5c_B_common.py to bids_common_figshare.py, b3w3_common.py to bids_common.py; updated imports and code/README.md.
   - code/: removed absolute cluster paths and internal campaign, worker and lane labels; the working directory is set by environment variable R (placeholder default); see code/PATHS.md.
