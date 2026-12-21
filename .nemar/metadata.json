@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Perception human LOC: utah array recordings",
-  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital cortex of four refractory-epilepsy patients at University Hospitals Leuven. Participants performed visual perception experiments: object category viewing, scrambled versus non-scrambled images, backward masking, binocular rivalry, and flash suppression. The data include raw 30 kHz recordings and 1 kHz LFP streams, converted to BIDS iEEG from the original Blackrock files. The recordings support studies of single-neuron and population correlates of visual consciousness.",
-  "methods_description": "Recordings were made with Blackrock Neurotech Utah arrays, with NSx streams sampled at 30 kHz (ns6) and 1 kHz (ns2). Multi-unit activity was detected with a threshold of -3 SD of the noise, and offline spike-sorted single units were provided. Stimulus timing was synchronized using a photodiode on analog input 2. Blackrock NSx files were losslessly converted to BrainVision INT_16 format.",
+  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital cortex of four patients with refractory epilepsy. Participants performed visual perception tasks: object category viewing, scrambled versus non-scrambled images, backward masking, binocular rivalry, and flash suppression. The data include raw 30 kHz recordings and 1 kHz LFP streams, supporting analysis of single-neuron and multi-unit correlates of visual consciousness. They are converted to BIDS iEEG from the original Blackrock files.",
+  "methods_description": "Blackrock Utah arrays (96 channels) recorded in lateral occipital cortex of four epilepsy patients at University Hospitals Leuven. Raw signals were sampled at 30 kHz (ns6) and LFP at 1 kHz (ns2). Multi-unit activity was detected with a -3 SD threshold, and a photodiode on analog input 2 was used for stimulus synchronisation. NSx files were losslessly converted to BrainVision INT_16 format.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -29,16 +29,16 @@
       "term": "visual consciousness"
     },
     {
-      "term": "multi-unit activity"
+      "term": "binocular rivalry"
+    },
+    {
+      "term": "backward masking"
     },
     {
       "term": "local field potential"
     },
     {
-      "term": "binocular rivalry"
-    },
-    {
-      "term": "backward masking"
+      "term": "multi-unit activity"
     }
   ],
   "related_identifiers": [
@@ -87,5 +87,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "b94f28512c9df33194f98b6e1868ead6f9cb5a1cad4f93e18f0a53ee0f09baae"
+  "source_hash": "ef098dbb2d56e1cc5020449d0f7df20b77496323248d5dc0fa4a818ee8cd3aba"
 }
