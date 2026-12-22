@@ -549,6 +549,6 @@ else
 end
 c.dStart = 235945.00;
 
-c.SavedParameters.seqfile = '\\192.168.2.2\stimul\StereoScope\rivalryface\rivalry.seq';
+c.SavedParameters.seqfile = '<STIMULUS_DIR>\rivalry.seq';
 c.SavedParameters.saccade_delay = '0001';
 c.EyeSamplePeriodmSec = 1.0;
