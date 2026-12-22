@@ -147,7 +147,7 @@ The `.nev` (32 files) and `.nex5` (19 files) files are native Blackrock/Plexon f
 ## Directory layout
 
 ```
-dataset_description.json      BIDS metadata (Name, License CC-BY-4.0, DatasetType raw, Version 1.0.8)
+dataset_description.json      BIDS metadata (Name, License CC-BY-4.0, DatasetType raw, Version 1.0.9)
 README                        this file
 CHANGES                       version history
 LICENSE                       CC-BY-4.0 licence text
@@ -159,9 +159,9 @@ derivatives/neuralreport/     QC summary (README, summary.json, report.html, dat
 sourcedata/figshare-28319411/ release files without the NSx recordings (see above)
 sub-01/ ... sub-04/
   sub-XX_scans.tsv            acq_time of each recording (subject root)
-  sub-XX_space-Other_coordsystem.json
-  sub-XX_space-Other_electrodes.tsv
   ieeg/
+    sub-XX_space-Other_coordsystem.json
+    sub-XX_space-Other_electrodes.tsv
     sub-XX_task-<label>_acq-<array>{lfp,raw}[_run-<n>]_ieeg.{vhdr,vmrk,eeg,json}
     sub-XX_task-<label>_acq-<array>{lfp,raw}[_run-<n>]_channels.tsv
 ```

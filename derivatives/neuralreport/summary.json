@@ -23,7 +23,7 @@
   "qc_passed": true,
   "corrupt_recordings": 0,
   "all_nan_recordings": 0,
-  "generated_at": "2026-12-22T05:17:31Z",
+  "generated_at": "2026-12-22T05:34:09Z",
   "per_subject": {
     "sub-01": {"n_recordings": 10, "n_lfp_recordings": 5, "n_raw_recordings": 5, "lfp_hours": 1.4706, "raw_hours": 1.4691, "recording_hours": 2.9397, "total_eeg_bytes": 29280567016, "channel_counts": [89, 90, 99], "seeg_channel_counts": [86, 87, 96]},
     "sub-02": {"n_recordings": 14, "n_lfp_recordings": 7, "n_raw_recordings": 7, "lfp_hours": 3.6607, "raw_hours": 3.6371, "recording_hours": 7.2979, "total_eeg_bytes": 80385516288, "channel_counts": [99], "seeg_channel_counts": [96]},
