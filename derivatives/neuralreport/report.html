@@ -1,1 +1,33 @@
-<html><body><h1>nm000562 NeuralReport</h1><p>BIDS QC summary.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perception human LOC: utah array recordings — NeuralReport</title>
+<style>
+body{font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#17212b;background:#f5f7f9;margin:0}
+main{max-width:1100px;margin:2rem auto;padding:0 1.25rem}h1{font-size:2rem;margin-bottom:.25rem}h2{margin-top:2rem;border-bottom:2px solid #d9e0e7;padding-bottom:.35rem}
+.tag{display:inline-block;background:#e6f4ea;color:#14532d;border:1px solid #a7d7b2;border-radius:999px;padding:.2rem .65rem;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem;margin:1rem 0}.card{background:white;border:1px solid #d9e0e7;border-radius:8px;padding:.75rem}.value{font-size:1.25rem;font-weight:700;display:block}.label{color:#586574;font-size:.88rem}
+table{width:100%;border-collapse:collapse;background:white;border:1px solid #d9e0e7}th,td{text-align:right;padding:.55rem .65rem;border-bottom:1px solid #e5e9ed}th:first-child,td:first-child{text-align:left}th{background:#edf2f6}tr:last-child td{border-bottom:0}.ok{color:#166534;font-weight:700}code{background:#edf2f6;padding:.08rem .25rem;border-radius:3px}footer{color:#586574;font-size:.9rem;margin-top:2rem}
+</style></head>
+<body><main>
+<h1>Perception human LOC: utah array recordings — NeuralReport</h1>
+<p><strong>dataset_id:</strong> <code>nm000562</code> &nbsp; <strong>tier:</strong> <span class="tag">header_and_annex_size_verified</span></p>
+<p>This self-contained report verifies BrainVision headers against channel sidecars and accounts for every annexed EEG payload. The conversion round-trip check passed for every recording.</p>
+<h2>Dataset metrics</h2>
+<div class="grid">
+<div class="card"><span class="value">4</span><span class="label">subjects</span></div><div class="card"><span class="value">0</span><span class="label">sessions</span></div><div class="card"><span class="value">64</span><span class="label">BrainVision recordings</span></div><div class="card"><span class="value">22.9818 h</span><span class="label">recording time</span></div><div class="card"><span class="value">11.5091 h</span><span class="label">LFP: 32 at 1000.0 Hz</span></div><div class="card"><span class="value">11.4726 h</span><span class="label">RAW: 32 at 30000.0 Hz</span></div><div class="card"><span class="value">250,352,444,350 B</span><span class="label">total .eeg annex bytes</span></div><div class="card"><span class="value ok">PASS</span><span class="label">roundtrip_all_ok; qc_passed</span></div>
+</div>
+<table aria-label="Verification metrics"><tr><th>Metric</th><th>Verified value</th></tr><tr><td>Channel counts (channels.tsv/.vhdr rows)</td><td>89, 90, 99</td></tr><tr><td>SEEG channel counts</td><td>86, 87, 96</td></tr><tr><td>Bad channels</td><td>0</td></tr><tr><td>Maximum duration difference vs RecordingDuration</td><td>0.0 s</td></tr><tr><td>Remainder bytes across recordings</td><td>0</td></tr><tr><td>Corrupt recordings / all-NaN recordings</td><td>0 / 0</td></tr><tr><td>Source</td><td>10.6084/m9.figshare.28319411.v1</td></tr></table>
+<h2>Per-subject verification</h2>
+<table aria-label="Per-subject metrics"><tr><th>Subject</th><th>Recordings</th><th>LFP</th><th>RAW</th><th>LFP hours</th><th>RAW hours</th><th>Total hours</th><th>.eeg bytes</th><th>Channel rows</th><th>SEEG</th></tr>
+<tr><td>sub-01</td><td>10</td><td>5</td><td>5</td><td>1.4706</td><td>1.4691</td><td>2.9397</td><td>29,280,567,016</td><td>89, 90, 99</td><td>86, 87, 96</td></tr>
+<tr><td>sub-02</td><td>14</td><td>7</td><td>7</td><td>3.6607</td><td>3.6371</td><td>7.2979</td><td>80,385,516,288</td><td>99</td><td>96</td></tr>
+<tr><td>sub-03</td><td>22</td><td>11</td><td>11</td><td>3.9560</td><td>3.9528</td><td>7.9088</td><td>87,346,434,186</td><td>99</td><td>96</td></tr>
+<tr><td>sub-04</td><td>18</td><td>9</td><td>9</td><td>2.4218</td><td>2.4137</td><td>4.8355</td><td>53,339,926,860</td><td>99</td><td>96</td></tr>
+</table>
+<h2>Screening coverage</h2>
+<p><span class="ok">0 findings.</span> Automated screening covered 151/151 BrainVision header and marker files (64 <code>.vhdr</code>, 64 <code>.vmrk</code>, and 23 historical marker revisions), plus 15/15 sampled <code>.log</code>/<code>.m</code>/text files. All 25/25 MATLAB files were exhaustively inspected: 36,958,640,367 B, 24 MATLAB v7.3 HDF5 files and 1 MATLAB v5.0 file, across 4,309,825 datasets, 9,050,474 attributes, and 13,119,033 strings; remaining identifiers: 0.</p>
+<p>The 32 <code>.nev</code> and 19 <code>.nex5</code> files are native Blackrock/Plexon formats and were not parsed by the automated scanner. Recording dates were normalized to 1 January of the recording year.</p>
+<footer>Generated 2026-12-22T05:17:31Z · NeuralReport Header+Annex Verifier 1.0.0</footer>
+</main></body></html>

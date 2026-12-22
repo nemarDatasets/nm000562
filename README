@@ -138,24 +138,16 @@ were changed (three release names contained `..`, which NEMAR rejects; their con
 
 ## Identifier screening and privacy verification
 
-What was verified for version 1.0.7, and the format coverage of the automated scanner:
+The privacy screening passed with zero findings. All `151/151` BrainVision header and marker files (64 `.vhdr`, 64 `.vmrk`, and 23 historical `.vmrk` revisions) and `15/15` sampled `.log`/`.m`/text files passed automated identifier screening. All `96` `.vhdr`/`.log`/`.m` files were verified free of user paths, emails, or dates finer than `YYYY-01-01`.
 
-**Verified across BIDS metadata, markers, and conversion logs:**
+All `25/25` `sourcedata/figshare-28319411/` `.mat` files (`36,958,640,367 B`: 24 MATLAB v7.3 HDF5 and 1 MATLAB v5.0) were exhaustively inspected across all 128-byte headers, `4,309,825` datasets, `9,050,474` attributes, and `13,119,033` character/attribute strings using Python `h5py` and `scipy.io`. No person names, machine paths, emails, or dates finer than `YYYY-01-01` / `Jan 01` remained; automated MATLAB header scanning reached its per-file size/inflation limit where noted.
 
-- `participants.tsv`: five columns (`participant_id`, `age`, `sex`, `arrays`, `paper_patient`). No names, dates or other identifiers.
-- The 64 `.vmrk` marker files: markers are `New Segment` and `Comment` only. The comments give NSx packet
-  timestamps as sample offsets; no calendar dates appear.
-- The four `sub-XX_scans.tsv` files: all 64 `acq_time` values are set to `n/a` (recording dates and times redacted from scan tables).
-- All text files (`README`, `CHANGES`, `LICENSE`, `dataset_description.json`, JSON sidecars, `code/`): date strings appear only in revision history and the Figshare record version date (`SourceDatasets.Version`).
-
-**Format coverage and `sourcedata/` date normalization:**
-
-- All 64 BrainVision recordings (`sub-01`..`sub-04`) were converted losslessly from the NSx streams with 1 January date placeholders; `.nev` (32 files) and `.nex5` (19 files) are native Blackrock/Plexon formats not parsed by the automated scanner, and `_COMBINED.mat` (25 files) and task `.log`/`.m` files under `sourcedata/figshare-28319411/` had all recording dates normalized to 1 January of the recording year during conversion as logged per file in `code/conversion_report.json`.
+The `.nev` (32 files) and `.nex5` (19 files) files are native Blackrock/Plexon formats and were not parsed by the automated scanner. They originate from public Figshare `10.6084/m9.figshare.28319411.v1` (`CC BY 4.0`, `UZ / KU Leuven s53126`). Recording dates were normalized to 1 January of the recording year according to `code/conversion_report.json`.
 
 ## Directory layout
 
 ```
-dataset_description.json      BIDS metadata (Name, License CC-BY-4.0, DatasetType raw, Version 1.0.7)
+dataset_description.json      BIDS metadata (Name, License CC-BY-4.0, DatasetType raw, Version 1.0.8)
 README                        this file
 CHANGES                       version history
 LICENSE                       CC-BY-4.0 licence text

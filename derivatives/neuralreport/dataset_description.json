@@ -1,10 +1,10 @@
 {
-  "Name": "nm000562 NeuralReport",
-  "BIDSVersion": "1.9.0",
+  "Name": "Perception human LOC: utah array recordings - NeuralReport",
+  "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "GeneratedBy": [
     {
-      "Name": "NeuralReport",
+      "Name": "NEMAR NeuralReport Header+Annex Verifier",
       "Version": "1.0.0"
     }
   ]
