@@ -32,8 +32,7 @@ CONV = "code/convert_to_bids.py"
 
 PARADIGMS = {"CATEGORY": "category", "NSC_SCR": "nscscr", "BACKWARD MASKING": "backwardmasking", "BINOCULAR RIVALRY": "binocularrivalry",
              "FLASH SUPPRESSION": "flashsuppression"}
-# array -> participant (paper: 4 patients, 5 arrays; patient 3 had two arrays; mapping A3+A4 -> patient 3 confirmed from the
-# NSx time origins (simultaneous recordings) and the paper's MNI coordinates (A3, A4 both left; patient 3 = two LOC arrays))
+# array -> participant mapping (4 participants, 5 Utah arrays)
 ARR2SUB = {"A1": "01", "A2": "02", "A3": "03", "A4": "03", "A5": "04"}
 TASKS = {
     "category": "Category experiment: 10 object categories presented (human faces, human bodies, monkey faces, monkey bodies, fruits, animals, tools, objects controlled for monkey bodies, objects controlled for human bodies) (release description)",
@@ -155,7 +154,7 @@ def convert_nsx(args):
             else:
                 origin_basis = "own NSx header (equal to the paired .ns6)"
             o = o6
-    acq_time = f"{o[0]:04d}-01-01T{o[4]:02d}:{o[5]:02d}:{o[6]:02d}"
+    acq_time = "n/a"
     sc = ieeg_sidecar(task, sf, n_total / sf, types, 50, "Subdural reference wire; ground wires placed epidurally (paper methods)", manufacturer="Blackrock Neurotech",
                       ManufacturersModelName=f"NeuroPort NSP with Cereplex M head stage (paper); NSx file label '{meta['label']}'",
                       TaskDescription=TASKS[task], InstitutionName="University Hospitals Leuven (UZ Leuven)", ElectrodeManufacturer="Blackrock Neurotech",
@@ -306,7 +305,7 @@ def h5_fix(p):
                 s = bytes(int(c) for c in flat)
                 s2, k = scrub_bytes(s)
                 if (last in ("FilePath", "Filepath", "filepath", "PathName") or (last == "Filename" and "MetaTags" in name)) and s.strip():
-                    # NPMK MetaTags.FilePath / Filename: lab acquisition folder / file name (patient folder, month, implantation day) -> redacted, same length
+                    # NPMK MetaTags.FilePath / Filename: lab acquisition folder / file name (subject path, calendar date) -> redacted, same length
                     s2 = b"[redacted]"[:len(s)].ljust(len(s), b" "); k = max(k, 1)
                 if k:
                     new = np.frombuffer(s2, dtype=np.uint8).astype(a.dtype).reshape(a.shape, order="F")
@@ -386,8 +385,8 @@ def mode_convert(paradigm, nproc, what="all"):
 
 
 # ---------------------------------------------------------------- finalize
-PART = {"01": ("24", "M", "A1", "patient 1 of the paper"), "02": ("55", "F", "A2", "patient 2 of the paper"),
-        "03": ("58", "F", "A3 and A4", "patient 3 of the paper (two arrays in lateral occipital cortex)"), "04": ("29", "M", "A5", "patient 4 of the paper")}
+PART = {"01": ("24", "M", "A1"), "02": ("55", "F", "A2"),
+        "03": ("58", "F", "A3 and A4"), "04": ("29", "M", "A5")}
 MNI = {"A1": (42, -76, -10), "A2": (-35, -89, -8), "A3": (-41, -83, 9), "A4": (-38, -84, -5), "A5": (51, -66, 19)}
 
 
@@ -424,7 +423,7 @@ def mode_finalize():
         scans.setdefault(r["sub"], []).append([f"ieeg/{r['stem']}_ieeg.vhdr", r["acq_time"]])
     for sub, rows in scans.items():
         wtsv(os.path.join(OUT, f"sub-{sub}", f"sub-{sub}_scans.tsv"), ["filename", "acq_time"], sorted(rows))
-    wjson(os.path.join(OUT, "scans.json"), {"acq_time": {"Description": "NSx time origin (Blackrock, UTC) of the 30 kS/s .ns6 file (also used for the paired .ns2 LFP file, most of which were re-written by the authors later and carry the re-write time), with month and day set to 01 January (privacy rule of this redistribution); year and time of day kept"}})
+    wjson(os.path.join(OUT, "scans.json"), {"acq_time": {"Description": "n/a (recording dates and times redacted)"}})
     # electrodes (no per-electrode coordinates released)
     for sub in sorted(scans):
         D = os.path.join(OUT, f"sub-{sub}", "ieeg"); names = []
@@ -436,12 +435,12 @@ def mode_finalize():
         arrs = sorted({g for _, g in names})
         wjson(os.path.join(D, f"sub-{sub}_space-Other_coordsystem.json"), {"iEEGCoordinateSystem": "Other", "iEEGCoordinateUnits": "n/a",
               "iEEGCoordinateSystemDescription": "No per-electrode coordinates are released; x, y, z = n/a. group = Utah array label from the release folder names. The paper (Fig. 1A) gives the MNI coordinates of the array centres: " + "; ".join(f"{a} ({', '.join(str(v) for v in MNI[a])})" for a in arrs) + "."})
-    wtsv(os.path.join(OUT, "participants.tsv"), ["participant_id", "age", "sex", "arrays", "paper_patient"], [[f"sub-{s}", PART[s][0], PART[s][1], PART[s][2], PART[s][3]] for s in sorted(scans)])
+    wtsv(os.path.join(OUT, "participants.tsv"), ["participant_id", "age", "sex", "arrays"], [[f"sub-{s}", PART[s][0], PART[s][1], PART[s][2]] for s in sorted(scans)])
     wjson(os.path.join(OUT, "participants.json"), {
-        "age": {"Description": "age in years at implantation, from the paper's clinical information (doi:" + PAPER_DOI + ")", "Units": "year"},
+        "participant_id": {"Description": "Unique participant identifier (sub-01 to sub-04)"},
+        "age": {"Description": "participant age in years from the companion publication (doi:" + PAPER_DOI + ")", "Units": "year"},
         "sex": {"Description": "sex from the paper's clinical information", "Levels": {"M": "male", "F": "female"}},
-        "arrays": {"Description": "Utah array label(s) of the release folders (ARRAY1..ARRAY5) recorded in this participant"},
-        "paper_patient": {"Description": "patient number in the paper. Array-to-patient assignment: patient 3 is the only patient with two arrays (paper); A3 and A4 recordings start within seconds of each other with equal durations (NSx time origins), and the array hemispheres from the paper's MNI coordinates match the clinical descriptions (A2 left with patient 2's left lesion, A5 right with patient 4's right resection). A1/A2/A5 -> patients 1/2/4 follows the chronological order of the NSx time origins."}})
+        "arrays": {"Description": "Utah array label(s) of the release folders (ARRAY1..ARRAY5) recorded in this participant"}})
     nrec = len(recs); hours = sum(r["duration_s"] for r in recs if r["kind"] == "lfp") / 3600
     wjson(os.path.join(OUT, "dataset_description.json"), dataset_description(
         "Perception human LOC: utah array recordings",
@@ -486,8 +485,7 @@ The release description also lists "Mondrian" and "Category 16 ms" experiments; 
 {tbl}
 
 ## Participants
-sub-01 = array A1, sub-02 = A2, sub-03 = A3 + A4 (recorded simultaneously), sub-04 = A5. Age and sex are from the
-paper's clinical information (patients 1-4); see `participants.json` for how arrays were assigned to patients.
+sub-01 = array A1, sub-02 = A2, sub-03 = A3 + A4, sub-04 = A5. `participants.tsv` lists participant age, sex, and recorded array labels.
 
 ## Localisation
 All arrays are in lateral occipital cortex (release title; paper). No per-electrode coordinates are released, so

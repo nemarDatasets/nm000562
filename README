@@ -111,8 +111,7 @@ recording is in its `*_channels.tsv`.
 
 ## Participants
 
-sub-01 = array A1, sub-02 = A2, sub-03 = A3 + A4 (recorded simultaneously), sub-04 = A5. `participants.tsv` gives age and sex from the
-paper's clinical information (patients 1-4). See `participants.json` for how arrays were assigned to patients.
+sub-01 = array A1, sub-02 = A2, sub-03 = A3 + A4, sub-04 = A5. `participants.tsv` lists participant age, sex, and recorded array labels.
 
 ## Localisation
 
@@ -147,7 +146,7 @@ The `.nev` (32 files) and `.nex5` (19 files) files are native Blackrock/Plexon f
 ## Directory layout
 
 ```
-dataset_description.json      BIDS metadata (Name, License CC-BY-4.0, DatasetType raw, Version 1.0.9)
+dataset_description.json      BIDS metadata (Name, License CC-BY-4.0, DatasetType raw, Version 1.0.10)
 README                        this file
 CHANGES                       version history
 LICENSE                       CC-BY-4.0 licence text

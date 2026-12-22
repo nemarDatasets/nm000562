@@ -33,7 +33,7 @@
         }
       ],
       "origin_basis": "paired A1_BACKMASKING_PART1.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2021-01-01T14:37:41",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -82,7 +82,7 @@
         }
       ],
       "origin_basis": "paired A1_BACKMASKING_PART2.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2021-01-01T15:03:37",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -125,7 +125,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2021-01-01T14:37:41",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -166,7 +166,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2021-01-01T15:03:37",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -213,7 +213,7 @@
         }
       ],
       "origin_basis": "paired A1_RIVALRY.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2021-01-01T11:21:27",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -256,7 +256,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2021-01-01T11:21:27",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -303,7 +303,7 @@
         }
       ],
       "origin_basis": "paired A1_CATEGORY.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2021-01-01T08:58:36",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -346,7 +346,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2021-01-01T08:58:36",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -393,7 +393,7 @@
         }
       ],
       "origin_basis": "paired A1_NSC_SCR.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2021-01-01T13:20:33",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -448,7 +448,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2021-01-01T13:20:33",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -501,7 +501,7 @@
         }
       ],
       "origin_basis": "paired A2_BACKMASKING_VAR1.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2021-01-01T09:24:58",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -544,7 +544,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2021-01-01T09:24:58",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -591,7 +591,7 @@
         }
       ],
       "origin_basis": "paired A2_BACKMASKING_VAR2_PART1.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2021-01-01T08:01:32",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -640,7 +640,7 @@
         }
       ],
       "origin_basis": "paired A2_BACKMASKING_VAR2_PART2.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2021-01-01T09:18:23",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -683,7 +683,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2021-01-01T08:01:32",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -724,7 +724,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2021-01-01T09:18:23",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -771,7 +771,7 @@
         }
       ],
       "origin_basis": "paired A2_RIVALRY.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2021-01-01T18:27:58",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -814,7 +814,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2021-01-01T18:27:58",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -855,7 +855,7 @@
         }
       ],
       "origin_basis": "own NSx header (equal to the paired .ns6)",
-      "acq_time": "2021-01-01T07:46:38",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -896,7 +896,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2021-01-01T07:46:38",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -943,7 +943,7 @@
         }
       ],
       "origin_basis": "paired A2_FLASHSUPPRESSION.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2021-01-01T11:07:55",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -986,7 +986,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2021-01-01T11:07:55",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -1027,7 +1027,7 @@
         }
       ],
       "origin_basis": "own NSx header (equal to the paired .ns6)",
-      "acq_time": "2021-01-01T08:13:10",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -1068,7 +1068,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2021-01-01T08:13:10",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -1115,7 +1115,7 @@
         }
       ],
       "origin_basis": "paired A3_BACKMASKING.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T18:21:24",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -1164,7 +1164,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T18:21:24",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -1211,7 +1211,7 @@
         }
       ],
       "origin_basis": "paired A4_BACKMASKING.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T18:21:27",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -1260,7 +1260,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T18:21:27",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -1307,7 +1307,7 @@
         }
       ],
       "origin_basis": "paired A3_RIVALRY.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T14:11:15",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -1350,7 +1350,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T14:11:15",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -1397,7 +1397,7 @@
         }
       ],
       "origin_basis": "paired A4_RIVALRY.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T14:11:16",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -1440,7 +1440,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T14:11:16",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -1481,7 +1481,7 @@
         }
       ],
       "origin_basis": "own NSx header (equal to the paired .ns6)",
-      "acq_time": "2022-01-01T13:53:44",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -1522,7 +1522,7 @@
         }
       ],
       "origin_basis": "own NSx header (equal to the paired .ns6)",
-      "acq_time": "2022-01-01T13:57:35",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -1563,7 +1563,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T13:53:44",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -1604,7 +1604,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T13:57:35",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -1645,7 +1645,7 @@
         }
       ],
       "origin_basis": "own NSx header (equal to the paired .ns6)",
-      "acq_time": "2022-01-01T14:27:44",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -1686,7 +1686,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T14:27:44",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -1733,7 +1733,7 @@
         }
       ],
       "origin_basis": "paired A3_FLASHSUPPRESSION.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T13:40:50",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -1776,7 +1776,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T13:40:50",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -1823,7 +1823,7 @@
         }
       ],
       "origin_basis": "paired A4_FLASHSUPPRESSION.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T13:40:50",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -1866,7 +1866,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T13:40:50",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -1913,7 +1913,7 @@
         }
       ],
       "origin_basis": "paired A3_NSC_SCR.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T10:07:40",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -1956,7 +1956,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T10:07:40",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -2003,7 +2003,7 @@
         }
       ],
       "origin_basis": "paired A4_NSC_SCR.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T10:15:21",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -2046,7 +2046,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T10:15:21",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -2099,7 +2099,7 @@
         }
       ],
       "origin_basis": "paired A5_BACKMASKING_PART1.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T13:57:24",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -2148,7 +2148,7 @@
         }
       ],
       "origin_basis": "paired A5_BACKMASKING_PART2.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T14:17:14",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -2197,7 +2197,7 @@
         }
       ],
       "origin_basis": "paired A5_BACKMASKING_PART3.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T14:28:10",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -2240,7 +2240,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T13:57:24",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -2281,7 +2281,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T14:17:14",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -2322,7 +2322,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T14:28:10",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -2369,7 +2369,7 @@
         }
       ],
       "origin_basis": "paired A5_RIVALRY.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T13:48:03",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -2412,7 +2412,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T13:48:03",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -2453,7 +2453,7 @@
         }
       ],
       "origin_basis": "own NSx header (equal to the paired .ns6)",
-      "acq_time": "2022-01-01T10:32:37",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -2494,7 +2494,7 @@
         }
       ],
       "origin_basis": "own NSx header (equal to the paired .ns6)",
-      "acq_time": "2022-01-01T10:52:48",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -2535,7 +2535,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T10:32:37",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -2576,7 +2576,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T10:52:48",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -2623,7 +2623,7 @@
         }
       ],
       "origin_basis": "paired A5_FLASHSUPPRESSION.ns6 (the .ns2 header origin differs: file re-written later)",
-      "acq_time": "2022-01-01T14:27:20",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -2666,7 +2666,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T14:27:20",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -2707,7 +2707,7 @@
         }
       ],
       "origin_basis": "own NSx header (equal to the paired .ns6)",
-      "acq_time": "2022-01-01T09:59:56",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -2748,7 +2748,7 @@
         }
       ],
       "origin_basis": "own NSx header (equal to the paired .ns6)",
-      "acq_time": "2022-01-01T10:02:34",
+      "acq_time": "n/a",
       "label": "1 kS/s",
       "nsx_version": "2.3",
       "units": [
@@ -2789,7 +2789,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T09:59:56",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
@@ -2830,7 +2830,7 @@
         }
       ],
       "origin_basis": "own NSx header",
-      "acq_time": "2022-01-01T10:02:34",
+      "acq_time": "n/a",
       "label": "raw",
       "nsx_version": "2.3",
       "units": [
