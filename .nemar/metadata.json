@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Perception human LOC: utah array recordings",
-  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital cortex of four patients with refractory epilepsy. Participants completed visual perception experiments: object category presentation, intact versus scrambled images, backward masking, binocular rivalry, and flash suppression. The BIDS iEEG conversion provides 1 kHz LFP and 30 kHz raw streams, supporting study of single-neuron and population correlates of visual consciousness.",
-  "methods_description": "Recordings were made with Blackrock Neurotech 96-channel Utah arrays in the lateral occipital cortex of four epilepsy patients at University Hospitals Leuven. Raw signals were sampled at 30 kHz (ns6), with downsampled LFP at 1 kHz (ns2) and multi-unit threshold crossings at -3 SD (nev). Stimulus timing was synchronized using a photodiode on analog input 2. Blackrock NSx files were losslessly converted to BrainVision format.",
+  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital complex of four patients with refractory epilepsy. Recordings were made during visual perception experiments: object category viewing, scrambled versus intact images, backward masking, binocular rivalry, and flash suppression. The dataset provides raw 30 kHz and 1 kHz LFP streams in BIDS iEEG format, converted from the original Blackrock files. It supports study of single-neuron and population correlates of visual consciousness.",
+  "methods_description": "Blackrock Neurotech Utah arrays (96 channels) were implanted in lateral occipital cortex of four epilepsy patients at University Hospitals Leuven. Raw signals were sampled at 30 kHz (ns6) and downsampled LFP at 1 kHz (ns2). Multi-unit activity was detected with a -3 SD threshold, and a photodiode on analog input 2 provided stimulus synchronization. Blackrock NSx files were losslessly converted to BrainVision INT_16 format.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -29,13 +29,13 @@
       "term": "visual consciousness"
     },
     {
-      "term": "binocular rivalry"
+      "term": "multi-unit activity"
     },
     {
       "term": "local field potential"
     },
     {
-      "term": "multi-unit activity"
+      "term": "binocular rivalry"
     },
     {
       "term": "iEEG"
@@ -87,5 +87,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "6e68c0bf377ecc7c42be74fceb171c149fe93936dba74bd823f302736e3b8502"
+  "source_hash": "fe85816e66d9602f0137b59b4284a647698bf85b40acadf60b3d67058f94f836"
 }
