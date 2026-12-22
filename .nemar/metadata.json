@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Perception human LOC: utah array recordings",
-  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital complex of four patients with refractory epilepsy. Recordings were made during visual perception experiments: object category viewing, scrambled versus intact images, backward masking, binocular rivalry, and flash suppression. The dataset provides raw 30 kHz and 1 kHz LFP streams in BIDS iEEG format, converted from the original Blackrock files. It supports study of single-neuron and population correlates of visual consciousness.",
-  "methods_description": "Blackrock Neurotech Utah arrays (96 channels) were implanted in lateral occipital cortex of four epilepsy patients at University Hospitals Leuven. Raw signals were sampled at 30 kHz (ns6) and downsampled LFP at 1 kHz (ns2). Multi-unit activity was detected with a -3 SD threshold, and a photodiode on analog input 2 provided stimulus synchronization. Blackrock NSx files were losslessly converted to BrainVision INT_16 format.",
+  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital complex of four refractory-epilepsy patients. Recordings include local field potentials, multi-unit activity and sorted single-unit activity acquired during visual perception paradigms: object category presentation, scrambled versus intact images, backward masking, binocular rivalry and flash suppression. The data support investigation of single-neuron correlates of visual consciousness and are provided as a BIDS iEEG conversion of the figshare release.",
+  "methods_description": "Blackrock Neurotech Utah arrays (96 channels) were recorded in lateral occipital cortex of epilepsy patients at University Hospitals Leuven. Raw signals were sampled at 30 kHz (ns6) and LFP at 1 kHz (ns2). MUA was detected with a threshold of -3 SD of the noise, and SUA was sorted offline. A photodiode on analog input 2 synchronized stimulus events. Blackrock NSx files were losslessly converted to BrainVision format.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -29,16 +29,16 @@
       "term": "visual consciousness"
     },
     {
-      "term": "multi-unit activity"
+      "term": "local field potential"
     },
     {
-      "term": "local field potential"
+      "term": "multi-unit activity"
     },
     {
       "term": "binocular rivalry"
     },
     {
-      "term": "iEEG"
+      "term": "backward masking"
     }
   ],
   "related_identifiers": [
@@ -87,5 +87,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "fe85816e66d9602f0137b59b4284a647698bf85b40acadf60b3d67058f94f836"
+  "source_hash": "e4b5b98a8363972d871c75663f89690045b09b89b60c682a4f8b0a7b3f5df592"
 }
