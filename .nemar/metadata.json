@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Perception human LOC: utah array recordings",
-  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital complex of four refractory-epilepsy patients. Recordings include local field potentials, multi-unit activity and sorted single-unit activity acquired during visual perception paradigms: object category presentation, scrambled versus intact images, backward masking, binocular rivalry and flash suppression. The data support investigation of single-neuron correlates of visual consciousness and are provided as a BIDS iEEG conversion of the figshare release.",
-  "methods_description": "Blackrock Neurotech Utah arrays (96 channels) were recorded in lateral occipital cortex of epilepsy patients at University Hospitals Leuven. Raw signals were sampled at 30 kHz (ns6) and LFP at 1 kHz (ns2). MUA was detected with a threshold of -3 SD of the noise, and SUA was sorted offline. A photodiode on analog input 2 synchronized stimulus events. Blackrock NSx files were losslessly converted to BrainVision format.",
+  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital cortex of four patients with refractory epilepsy. Recordings were made during visual perception experiments: object category presentation, scrambled versus non-scrambled images, backward masking, binocular rivalry, and flash suppression. The dataset includes broadband (30 kHz) and LFP (1 kHz) streams converted to BIDS iEEG. It supports investigation of single-neuron correlates of visual consciousness in human lateral occipital complex.",
+  "methods_description": "Blackrock Neurotech Utah arrays (96 channels) were recorded in lateral occipital cortex of four epilepsy patients at University Hospitals Leuven. Raw signals were sampled at 30 kHz (ns6) and LFP at 1000 Hz (ns2). Multi-unit activity was detected with a -3 SD threshold. A photodiode on analog input 2 provided synchronisation with stimulus events. NSx files were losslessly converted to BrainVision format.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,7 +17,7 @@
   },
   "keywords": [
     {
-      "term": "intracortical recording"
+      "term": "iEEG"
     },
     {
       "term": "Utah array"
@@ -29,10 +29,10 @@
       "term": "visual consciousness"
     },
     {
-      "term": "local field potential"
+      "term": "multi-unit activity"
     },
     {
-      "term": "multi-unit activity"
+      "term": "local field potential"
     },
     {
       "term": "binocular rivalry"
@@ -69,23 +69,18 @@
     "ieeg"
   ],
   "sizes": [
-    "304 GB (254 files)"
+    "239 GB (152 files)"
   ],
   "formats": [
     ".eeg",
     ".html",
     ".json",
-    ".log",
-    ".m",
-    ".mat",
     ".md",
-    ".nev",
-    ".nex5",
     ".py",
     ".tsv",
     ".vhdr",
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "e4b5b98a8363972d871c75663f89690045b09b89b60c682a4f8b0a7b3f5df592"
+  "source_hash": "aa9e8fb89402169af00e63ef3fe8436249cfc998744e97b1b767e735116f8322"
 }
