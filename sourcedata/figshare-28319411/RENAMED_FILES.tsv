@@ -1,4 +1,0 @@
-path_here	original_release_path	reason
-CATEGORY/ARRAY1/A1_CATEGORY.nev	CATEGORY/ARRAY1/A1_CATEGORY..nev	release file name contains '..'; NEMAR rejects such paths; renamed to a single dot, content unchanged
-BINOCULAR RIVALRY/ARRAY5/A5_RIVALRY.m	BINOCULAR RIVALRY/ARRAY5/A5_RIVALRY..m	release file name contains '..'; NEMAR rejects such paths; renamed to a single dot, content unchanged
-BINOCULAR RIVALRY/ARRAY5/A5_RIVALRY.nex5	BINOCULAR RIVALRY/ARRAY5/A5_RIVALRY..nex5	release file name contains '..'; NEMAR rejects such paths; renamed to a single dot, content unchanged
