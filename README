@@ -1,6 +1,6 @@
 # Perception human LOC: utah array recordings
 
-The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
+The original source files are not part of this NEMAR copy (removed on 2026-12-25).
 
 ## What this dataset is
 
@@ -108,8 +108,9 @@ id 130). Files with more than one NSx data packet (an acquisition pause) are wri
   `category`, `nscscr`).
 - **87 SEEG electrodes (90 rows)**: one recording, `sub-01_task-category_acq-A1lfp` (its raw counterpart has 86).
 
-So 86 and 87 occur only on array A1 (sub-01). The release does not record a reason for the lower counts; the electrode list of each
-recording is in its `*_channels.tsv`.
+So 86 and 87 occur only on array A1 (sub-01). The raw recordings leave out ten electrodes: A1chan3, 4, 6, 8,
+11, 12, 22, 44, 65 and 75. The LFP recordings that still contain them hold only a constant value there: all ten in four recordings, and
+A1chan75 in `category`. These 41 rows are marked `bad` in `channels.tsv`. The release does not record a reason.
 
 ## Participants
 
@@ -121,29 +122,15 @@ All arrays are in lateral occipital cortex (release title; paper). No per-electr
 (per-subject `*_space-Other_electrodes.tsv`) has n/a coordinates with the array as `group`. The paper (Fig. 1A) gives the MNI coordinates
 of the array centres: A1 (42, -76, -10); A2 (-35, -89, -8); A3 (-41, -83, 9); A4 (-38, -84, -5); A5 (51, -66, 19).
 
-## sourcedata/figshare-28319411/
+## Source files not included
 
-Holds **110 upstream source files** across the five release paradigm directories (`<PARADIGM>/ARRAYn/...`, omitting only the NSx streams converted losslessly into BIDS above) plus two top-level manifest files:
+The figshare record also holds spike files (`.nev`, `.nex5`), trial-aligned MATLAB files (`_COMBINED.mat`) and task log files (`.log`, `.m`).
+They are not in this copy. Trial events were not parsed into `events.tsv`: the log format is lab-specific, and the `_COMBINED.mat` files
+hold the authors' trial segmentation.
 
-- `.nev` (**32 files**): threshold-crossing spike events (-3 SD, with waveforms), Blackrock format
-- `.nex5` (**19 files**): offline-sorted single units, Plexon format
-- `.mat` (**25 files**, including **19** `_COMBINED.mat` files): trial-aligned data built by the authors from the log, ns2, nev and nex5 files, MATLAB format
-- `.log` (**23 files**) and `.m` (**9 files**): task log files
-- `figshare_article_28319411.json` (**1 file**) and `RENAMED_FILES.tsv` (**1 file**)
+## Privacy
 
-Recording dates in these files keep only the year: month and day are set to 1 January (NEV time-origin field, NEV comment packets,
-date strings in the logs, and the MAT-file header text), following this redistribution's privacy rule. `code/conversion_report.json`
-lists each file with its source checksum and the number of changed date strings. `RENAMED_FILES.tsv` lists the file names that
-were changed (three release names contained `..`, which NEMAR rejects; their content is unchanged). Trial events were not parsed into
-`events.tsv` (the log format is lab-specific; the `_COMBINED.mat` files hold the authors' trial segmentation).
-
-## Identifier screening and privacy verification
-
-The privacy screening passed with zero findings. All `151/151` BrainVision header and marker files (64 `.vhdr`, 64 `.vmrk`, and 23 historical `.vmrk` revisions) and `15/15` sampled `.log`/`.m`/text files passed automated identifier screening. All `96` `.vhdr`/`.log`/`.m` files were verified free of user paths, emails, or dates finer than `YYYY-01-01`.
-
-All `25/25` `sourcedata/figshare-28319411/` `.mat` files (`36,958,640,367 B`: 24 MATLAB v7.3 HDF5 and 1 MATLAB v5.0) were exhaustively inspected across all 128-byte headers, `4,309,825` datasets, `9,050,474` attributes, and `13,119,033` character/attribute strings using Python `h5py` and `scipy.io`. No person names, machine paths, emails, or dates finer than `YYYY-01-01` / `Jan 01` remained; automated MATLAB header scanning reached its per-file size/inflation limit where noted.
-
-The `.nev` (32 files) and `.nex5` (19 files) files are native Blackrock/Plexon formats and were not parsed by the automated scanner. They originate from public Figshare `10.6084/m9.figshare.28319411.v1` (`CC BY 4.0`, `UZ / KU Leuven s53126`). Recording dates were normalized to 1 January of the recording year according to `code/conversion_report.json`.
+The BrainVision header and marker files (64 each) hold no person names, user paths, e-mail addresses or exact dates. `acq_time` is `n/a`.
 
 ## Directory layout
 
@@ -157,7 +144,6 @@ participants.json             column descriptions
 scans.json                    description of acq_time in the sub-XX_scans.tsv files
 code/                         conversion scripts and report (see code/README.md)
 derivatives/neuralreport/     QC summary (README, summary.json, report.html, dataset_description.json)
-sourcedata/figshare-28319411/ release files without the NSx recordings (see above)
 sub-01/ ... sub-04/
   sub-XX_scans.tsv            acq_time of each recording (subject root)
   ieeg/
@@ -199,4 +185,4 @@ Communications, doi:10.1038/s41467-025-67077-w.
 - 4 participants (sub-01 to sub-04), 0 sessions, 5 arrays, 64 BrainVision recordings (32 `acq-*lfp` at 1000 Hz, 32 `acq-*raw` at 30000 Hz).
 - Five core paradigms: category, nscscr, backwardmasking (with backwardmaskingvar1 and backwardmaskingvar2 for sub-02), binocularrivalry, flashsuppression.
 - Supplementary tasks named in the release description but absent here: Mondrian and Category 16 ms.
-- Channel counts: 96 SEEG per recording except array A1 (86 in the raw files, 87 in one LFP file), plus 3 ADC analog channels per recording.
+- Channel counts: 96 SEEG per recording except array A1 (86 in the raw files, 87 in one LFP file; 41 rows without signal are marked bad), plus 3 ADC analog channels per recording.

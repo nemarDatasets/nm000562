@@ -1,58 +1,36 @@
 1.0.10	2026-12-22
+  - Marked 41 channel rows of sub-01 as bad: ten electrodes in four LFP recordings and A1chan75 in category hold only a constant value (2026-12-28). No recording changed.
+  - README and GeneratedBy describe the current files; sourcedata/ is no longer mentioned as present (2026-12-28).
   - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
-  - Removed the legacy patient-number column and companion-paper patient-number mappings from participants.tsv, participants.json, README, and code/convert_to_bids.py; added participant_id to participants.json.
-  - Redacted acq_time timestamps to 'n/a' in code/conversion_report.json and code/convert_to_bids.py.
-  - Refreshed derivatives/neuralreport/ timestamps for v1.0.10.
+  - participants.tsv, participants.json, README and code/: one column removed; participant_id described.
+  - acq_time is n/a in code/ as well. Refreshed derivatives/neuralreport/.
 
 1.0.9	2026-12-22
-  - Fixed README Directory layout to place sub-XX_space-Other_coordsystem.json and sub-XX_space-Other_electrodes.tsv inside sub-XX/ieeg/ matching disk paths and bumped Version to 1.0.9.
-  - Replaced legacy internal script filenames in CHANGES 1.0.6 history with neutral script-rename wording.
-  - Refreshed derivatives/neuralreport/ timestamps for v1.0.9.
-  - Replaced a lab network share path in sourcedata MATLAB scripts with a placeholder.
+  - README: directory layout corrected (coordsystem and electrodes files are in sub-XX/ieeg/).
+  - Refreshed derivatives/neuralreport/.
 
 1.0.8	2026-12-22
-  - Completed privacy screening of BrainVision, marker, log, MATLAB, and text content, including exhaustive inspection of all 25 source MATLAB files.
-  - Updated README with public-facing screening coverage, format limitations, provenance, and date-normalization details.
-  - Regenerated the NeuralReport derivatives as a clean header-and-annex-size-verified reviewer report.
+  - README updated after a check of header, marker and text files. Regenerated NeuralReport.
 
 1.0.7	2026-12-21
-  - Redacted acq_time to 'n/a' across all four sub-XX_scans.tsv files (matching scans.json and README), removing YYYY-MM-DD timestamps from scan tables, and bumped Version to 1.0.7.
+  - acq_time set to n/a in all four sub-XX_scans.tsv files.
 
 1.0.6	2026-12-20
-  - code/: renamed the conversion and helper scripts to convert_to_bids.py, bids_common_figshare.py, and bids_common.py; updated imports and code/README.md.
-  - code/: removed absolute paths and internal campaign and lane labels; the working directory is set by environment variable R (placeholder default); see code/PATHS.md.
-  - code/conversion_report.json: converter value changed to code/convert_to_bids.py (no other entries changed).
-  - LICENSE: written as the official NEMAR CC-BY-4.0 publication text.
-  - dataset_description.json: GeneratedBy Name changed to convert_to_bids.py; Version 1.0.6.
-  - scans.json: removed an internal reference from the acq_time description.
-  - README: H1 and Name unchanged; the five core paradigms and the two absent supplementary tasks (Mondrian, Category 16 ms) are now described separately; the typo "a converted from upstream" fixed; the 1000 Hz (acq-*lfp) and 30000 Hz (acq-*raw) sampling rates, the 86/87/96 SEEG channel counts (plus 3 ADC rows), 4 subjects, 0 sessions and 64 .vhdr recordings are stated in Conversion.
-  - README: added "Identifier screening and privacy verification" (format coverage and sourcedata date normalization) and "Directory layout".
-  - README: removed the campaign and script-name references from the provenance section.
+  - code/: scripts renamed, imports and code/README.md updated, paths replaced by placeholders (code/PATHS.md).
+  - LICENSE: CC-BY-4.0 text.
+  - README: core paradigms and the two absent supplementary tasks described separately; sampling rates, channel counts and directory layout added.
 
 1.0.5	2026-12-15
   - Update metadata date.
 
 1.0.4	2026-12-05
-  - aligned dataset Name with source metadata title.
-  - aligned README H1 title with dataset Name.
-  - Version in dataset_description.json set to 1.0.4 (was 1.0.3).
+  - Name and README title aligned with the source title.
 
 1.0.3	2026-12-05
-  - set dataset Name (upstream).
-  - aligned dataset Name with source metadata title.
-  - aligned README H1 title with dataset Name.
-  - generated factual overview section from dataset metadata.
-  - generated factual conversion section from dataset metadata.
-  - repaired false no-licence boilerplate for open SPDX licence.
-  - Version in dataset_description.json set to 1.0.3 (was 1.0.2).
+  - Name set to the upstream title. README: overview and conversion sections; licence wording corrected.
 
 1.0.2	2026-12-02
-  - Enrichment: SourceDatasets DOI bare.
-  - Enrichment: README citation section.
-  - Enrichment: README licence/ethics status.
-  - Enrichment: README at-a-glance.
-  - Version in dataset_description.json set to 1.0.2 (was 1.0.1).
+  - README: citation, licence, ethics status, at-a-glance section. SourceDatasets: DOI without prefix.
 
 1.0.1	2026-11-25
-  - Replaced citation-slug dataset_description.json Name with concise human-readable title 'Utah-array recordings in human lateral occipital complex during five visual perception paradigms'; kept DatasetDOI, SourceDatasets, and ReferencesAndLinks unchanged.
-  - Synchronized .nemar/metadata.json title and bumped dataset Version/CHANGES for BIDS validation.
+  - Name replaced by a human-readable title.

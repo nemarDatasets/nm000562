@@ -26,7 +26,7 @@
   "GeneratedBy": [
     {
       "Name": "convert_to_bids.py",
-      "Description": "Lossless repackaging of the Blackrock NSx files into BrainVision INT_16 (count x NSx resolution); NEV/log/m/mat/nex5 originals in sourcedata/ with recording dates reduced to the year. Code in code/."
+      "Description": "Lossless repackaging of the Blackrock NSx files into BrainVision INT_16 (count x NSx resolution). Code in code/."
     }
   ],
   "Keywords": [
