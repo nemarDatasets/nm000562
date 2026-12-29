@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Perception human LOC: utah array recordings",
-  "description": "Intracortical recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital complex of four patients with refractory epilepsy. Patients performed visual perception experiments: object category presentation, scrambled versus non-scrambled images, backward masking, binocular rivalry, and flash suppression. The dataset includes multi-unit activity, local field potentials and raw 30 kHz recordings, converted to BIDS iEEG format from the original Blackrock files.",
-  "methods_description": "Recordings were made with five 96-channel Blackrock Utah arrays in lateral occipital cortex of four epilepsy patients at University Hospitals Leuven. Raw signals were sampled at 30 kHz (ns6) and LFP at 1 kHz (ns2). Stimulus timing was synchronized using a photodiode on analog input 2. The Blackrock NSx files were repackaged losslessly into BrainVision format.",
+  "description": "Intracranial recordings from five 96-channel Utah microelectrode arrays implanted in the lateral occipital complex of four patients with refractory epilepsy at University Hospitals Leuven. Patients performed visual perception tasks: object category presentation, intact versus scrambled images, backward masking, binocular rivalry, and flash suppression. The data comprise raw 30 kHz recordings and 1 kHz LFP streams, converted to BIDS iEEG, and support studies of single-neuron correlates of visual consciousness.",
+  "methods_description": "Five Utah arrays (Blackrock Neurotech, 96 channels) were recorded in lateral occipital cortex. Raw signals were sampled at 30 kHz (ns6) and downsampled LFP at 1 kHz (ns2). Multi-unit activity was detected with a -3 SD threshold. A photodiode on analog input 2 provided stimulus synchronization. Blackrock NSx files were repackaged losslessly into BrainVision INT_16 format.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,7 +17,7 @@
   },
   "keywords": [
     {
-      "term": "intracortical recordings"
+      "term": "intracortical recording"
     },
     {
       "term": "Utah array"
@@ -35,10 +35,10 @@
       "term": "backward masking"
     },
     {
-      "term": "local field potentials"
+      "term": "multi-unit activity"
     },
     {
-      "term": "iEEG"
+      "term": "local field potential"
     }
   ],
   "related_identifiers": [
@@ -69,7 +69,7 @@
     "ieeg"
   ],
   "sizes": [
-    "239 GB (152 files)"
+    "233 GB (129 files)"
   ],
   "formats": [
     ".eeg",
@@ -82,5 +82,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "523a68a0c05f56aa2ffe39f5c28cd7caf3f10fc60844e4a53b5caf4b67885172"
+  "source_hash": "3460a63b464be806121e1729f07f1c56b767242b8d4058d28c03638d245bc373"
 }
